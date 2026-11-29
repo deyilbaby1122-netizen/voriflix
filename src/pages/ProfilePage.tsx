@@ -173,7 +173,7 @@ export function ProfilePage({
 
           <div>
             <h1 className="font-display text-2xl font-extrabold text-white md:text-3xl">
-              {displayName || 'Veflix Member'}
+              {displayName || 'VeloraStream Member'}
             </h1>
             <p className="mt-0.5 text-sm text-zinc-400">{user.email}</p>
             <p className="mt-1 text-xs text-zinc-500">

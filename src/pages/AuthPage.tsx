@@ -27,7 +27,7 @@ function getReadableAuthError(err: unknown, provider?: SocialProviderId): string
     return 'Incorrect email or password. Please check your credentials and try again.';
   }
   if (raw.includes('auth/user-not-found')) {
-    return 'No Veflix account exists with that email address.';
+    return 'No VeloraStream account exists with that email address.';
   }
   if (raw.includes('auth/email-already-in-use')) {
     return 'An account with this email already exists. Try signing in instead.';
@@ -40,6 +40,9 @@ function getReadableAuthError(err: unknown, provider?: SocialProviderId): string
   }
   if (raw.includes('auth/popup-closed-by-user')) {
     return 'Sign-in popup was closed before finishing.';
+  }
+  if (raw.includes('auth/unauthorized-domain')) {
+    return `This domain (${window.location.hostname}) is not authorized in Firebase Auth yet. Add it in Firebase Console → Authentication → Settings → Authorized domains.`;
   }
   if (raw.includes('auth/account-exists-with-different-credential')) {
     return 'An account already exists with this email using a different sign-in provider.';
@@ -127,7 +130,7 @@ export function AuthPage({
         onSuccess();
       } else {
         await signUpWithEmail(name, email, password);
-        setInfoMsg('Account created! Opening Veflix...');
+        setInfoMsg('Account created! Opening VeloraStream...');
         window.setTimeout(() => onSuccess(), 600);
       }
     } catch (err) {
@@ -197,7 +200,7 @@ export function AuthPage({
             className="mb-6 inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium text-zinc-400 transition-colors hover:text-white"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Back to Veflix</span>
+            <span>Back to VeloraStream</span>
           </button>
         )}
 
@@ -206,7 +209,7 @@ export function AuthPage({
         </p>
         <h1 className="mt-1 font-display text-3xl font-extrabold tracking-tight text-white">
           {mode === 'signin'
-            ? 'Sign In to Veflix'
+            ? 'Sign In to VeloraStream'
             : mode === 'signup'
             ? 'Create Account'
             : 'Reset Password'}
@@ -215,7 +218,7 @@ export function AuthPage({
           {mode === 'signin'
             ? 'Sign in to sync your watchlist, or continue as a guest.'
             : mode === 'signup'
-            ? 'Create your Veflix account to unlock all movies and your watchlist.'
+            ? 'Create your VeloraStream account to unlock all movies and your watchlist.'
             : 'Enter your account email and we will send a password reset link.'}
         </p>
 
@@ -342,7 +345,7 @@ export function AuthPage({
               : mode === 'signin'
               ? 'Sign In'
               : mode === 'signup'
-              ? 'Create Veflix Account'
+              ? 'Create VeloraStream Account'
               : 'Send Reset Link'}
           </button>
         </form>
@@ -442,7 +445,7 @@ export function AuthPage({
         <div className="mt-5 border-t border-white/10 pt-4 text-center text-xs text-zinc-400">
           {mode === 'signin' ? (
             <p>
-              New to Veflix?{' '}
+              New to VeloraStream?{' '}
               <button
                 type="button"
                 onClick={() => switchMode('signup')}

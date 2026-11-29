@@ -28,18 +28,24 @@ interface NavbarProps {
 export function VeflixWordmark({ className = '' }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 144 38"
+      viewBox="0 0 268 38"
       className={className}
-      aria-label="Veflix"
+      aria-label="VeloraStream"
       role="img"
     >
-      <g fill="#E50914" fontFamily="Archivo, sans-serif" fontWeight="800" fontSize="29">
-        <text x="8" y="30" transform="rotate(-3.5 8 30)">V</text>
-        <text x="31" y="28.5" transform="rotate(-1.8 31 28.5)">E</text>
-        <text x="53" y="27.5" transform="rotate(-0.5 53 27.5)">F</text>
-        <text x="74" y="27.5" transform="rotate(0.5 74 27.5)">L</text>
-        <text x="95" y="28.5" transform="rotate(1.8 95 28.5)">I</text>
-        <text x="108" y="30" transform="rotate(3.5 108 30)">X</text>
+      <g fill="#E50914" fontFamily="Archivo, sans-serif" fontWeight="800" fontSize="26">
+        <text x="6" y="30" transform="rotate(-3.5 6 30)">V</text>
+        <text x="27" y="28.8" transform="rotate(-2.8 27 28.8)">E</text>
+        <text x="48" y="27.9" transform="rotate(-2.1 48 27.9)">L</text>
+        <text x="67" y="27.2" transform="rotate(-1.3 67 27.2)">O</text>
+        <text x="91" y="26.7" transform="rotate(-0.6 91 26.7)">R</text>
+        <text x="113" y="26.5" transform="rotate(-0.1 113 26.5)">A</text>
+        <text x="135" y="26.5" transform="rotate(0.1 135 26.5)">S</text>
+        <text x="156" y="26.7" transform="rotate(0.6 156 26.7)">T</text>
+        <text x="177" y="27.2" transform="rotate(1.3 177 27.2)">R</text>
+        <text x="199" y="27.9" transform="rotate(2.1 199 27.9)">E</text>
+        <text x="219" y="28.8" transform="rotate(2.8 219 28.8)">A</text>
+        <text x="240" y="30" transform="rotate(3.5 240 30)">M</text>
       </g>
     </svg>
   );
@@ -266,7 +272,7 @@ export function Navbar({
                   role="combobox"
                   aria-expanded={searchOpen}
                   aria-controls="veflix-search-results"
-                  aria-label="Search Veflix catalog"
+                  aria-label="Search VeloraStream catalog"
                   value={searchQuery}
                   onChange={(e) => onSearchChange(e.target.value)}
                   onKeyDown={handleInputKeyDown}
