@@ -1,0 +1,6 @@
+{
+  "name": "Veflix",
+  "description": "Curated cinema streaming platform featuring exclusive films, action thrillers, fantasy epics, and documentaries.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

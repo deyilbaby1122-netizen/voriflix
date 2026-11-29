@@ -1,0 +1,123 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile, preferences, and playback settings.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Authentication UID of the profile owner."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "User's display name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 254,
+          "description": "Verified account email address."
+        },
+        "bio": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300,
+          "description": "Short personal cinema bio or favorite genres."
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["en", "hi", "es", "ja"],
+          "description": "Preferred Veflix interface language."
+        },
+        "autoplayPreview": {
+          "type": "boolean",
+          "description": "Whether hero spotlight auto-rotates."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "bio",
+        "preferredLanguage",
+        "autoplayPreview",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WatchlistItem": {
+      "title": "WatchlistItem",
+      "description": "A movie saved to a user's personal My List with watched status and progress.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Authentication UID."
+        },
+        "imdbId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32,
+          "pattern": "^tt[0-9]+$",
+          "description": "IMDb identifier of the saved movie."
+        },
+        "watched": {
+          "type": "boolean",
+          "description": "Whether the user marked this film as watched."
+        },
+        "progressPercent": {
+          "type": "number",
+          "description": "Playback progress percentage between 0 and 100."
+        },
+        "addedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when added to My List."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last modified."
+        }
+      },
+      "required": [
+        "uid",
+        "imdbId",
+        "watched",
+        "progressPercent",
+        "addedAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and streaming preferences isolated per authenticated user."
+    },
+    "/users/{userId}/watchlist/{imdbId}": {
+      "schema": { "$ref": "#/entities/WatchlistItem" },
+      "description": "User's saved watchlist entries and watched state beneath their profile."
+    }
+  }
+}
