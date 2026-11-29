@@ -4,7 +4,7 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
-function resolveDeploymentOrigin(): string | null {
+function resolveDeploymentOrigin(): string {
   const explicit = process.env.VITE_SITE_URL?.trim();
   if (explicit) {
     return explicit.replace(/\/+$/, '');
@@ -13,11 +13,7 @@ function resolveDeploymentOrigin(): string | null {
   if (prodHost) {
     return `https://${prodHost.replace(/^https?:\/\//, '').replace(/\/+$/, '')}`;
   }
-  const previewHost = process.env.VERCEL_URL?.trim();
-  if (previewHost) {
-    return `https://${previewHost.replace(/^https?:\/\//, '').replace(/\/+$/, '')}`;
-  }
-  return null;
+  return 'https://voriflix.vercel.app';
 }
 
 export default defineConfig(() => {
@@ -39,17 +35,8 @@ export default defineConfig(() => {
               `    <meta name="google-site-verification" content="${googleVerification.replace(/"/g, '&quot;')}" />\n  </head>`,
             );
           }
-          if (siteOrigin) {
-            updated = updated
-              .replace(
-                '</head>',
-                `    <link rel="canonical" href="${siteOrigin}/" />\n    <meta property="og:url" content="${siteOrigin}/" />\n  </head>`,
-              )
-              .replaceAll(
-                'content="/assets/aistudio/ramayana_510a1f66.png"',
-                `content="${siteOrigin}/assets/aistudio/ramayana_510a1f66.png"`,
-              )
-              .replaceAll('"/favicon.svg"', `"${siteOrigin}/favicon.svg"`);
+          if (siteOrigin !== 'https://voriflix.vercel.app') {
+            updated = updated.replaceAll('https://voriflix.vercel.app', siteOrigin);
           }
           return updated;
         },

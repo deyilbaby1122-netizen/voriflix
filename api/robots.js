@@ -1,18 +1,9 @@
-export default function handler(req, res) {
-  const protoHeader = req.headers['x-forwarded-proto'];
-  const proto = Array.isArray(protoHeader)
-    ? protoHeader[0]
-    : (protoHeader || 'https').split(',')[0].trim();
-  const hostHeader = req.headers['x-forwarded-host'] || req.headers.host;
-  const host = Array.isArray(hostHeader) ? hostHeader[0] : hostHeader;
-
+export default function handler(_req, res) {
+  const prodHost = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
   const baseUrl =
     process.env.VITE_SITE_URL?.replace(/\/$/, '') ||
-    (host
-      ? `${proto}://${host}`
-      : process.env.VERCEL_PROJECT_PRODUCTION_URL
-      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-      : 'https://voriflix.vercel.app');
+    (prodHost ? `https://${prodHost.replace(/^https?:\/\//, '').replace(/\/$/, '')}` : null) ||
+    'https://voriflix.vercel.app';
 
   const body = [
     'User-agent: *',

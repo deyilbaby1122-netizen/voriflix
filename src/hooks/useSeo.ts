@@ -58,8 +58,11 @@ export function useSeo({
   useEffect(() => {
     document.documentElement.lang = language;
 
-    const origin = window.location.origin;
-    const baseUrl = `${origin}${window.location.pathname}`;
+    const configuredOrigin = (import.meta.env.VITE_SITE_URL as string | undefined)?.trim();
+    const origin = configuredOrigin
+      ? configuredOrigin.replace(/\/+$/, '')
+      : 'https://voriflix.vercel.app';
+    const baseUrl = `${origin}/`;
     const defaultImage = `${origin}/assets/aistudio/ramayana_510a1f66.png`;
 
     let pageTitle = 'VoriFlix — Watch Movies & TV Shows Online';
