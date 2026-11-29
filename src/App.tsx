@@ -115,7 +115,6 @@ function MovieRow({
 function VeflixAppContent() {
   const {
     user,
-    loadingAuth,
     profile,
     watchlist,
     watchlistIds,
@@ -131,13 +130,6 @@ function VeflixAppContent() {
   );
 
   const [activePage, setActivePage] = useState<AppPage>('home');
-  const [guestAccess, setGuestAccess] = useState<boolean>(() => {
-    try {
-      return sessionStorage.getItem('veflix_guest_access') === '1';
-    } catch {
-      return false;
-    }
-  });
   const [browseCategory, setBrowseCategory] = useState<'All' | GenreCategory>('All');
   const [selectedDetailMovie, setSelectedDetailMovie] = useState<Movie>(MOVIES[0]);
   const [heroMovie, setHeroMovie] = useState<Movie>(featuredMovies[0] ?? MOVIES[0]);
@@ -297,38 +289,6 @@ function VeflixAppContent() {
     () => MOVIES.filter((m) => m.tags.includes('Horror')),
     []
   );
-
-  if (loadingAuth) {
-    return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#08080A] px-6">
-        <VeflixWordmark className="h-9 w-auto" />
-        <div className="mt-6 h-8 w-8 animate-spin rounded-full border-2 border-white/15 border-t-[#E50914]" />
-      </div>
-    );
-  }
-
-  if (!user && !guestAccess) {
-    return (
-      <AuthPage
-        initialMode="signin"
-        isGate
-        onSuccess={() => {
-          setActivePage('home');
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }}
-        onSignLater={() => {
-          try {
-            sessionStorage.setItem('veflix_guest_access', '1');
-          } catch {
-            // Ignore storage errors
-          }
-          setGuestAccess(true);
-          setActivePage('home');
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }}
-      />
-    );
-  }
 
   return (
     <div className="min-h-screen bg-[#08080A] text-zinc-100">
