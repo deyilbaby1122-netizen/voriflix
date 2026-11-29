@@ -28,20 +28,20 @@ interface NavbarProps {
 export function VeflixWordmark({ className = '' }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 184 38"
+      viewBox="0 0 176 38"
       className={className}
-      aria-label="VoraCine"
+      aria-label="VoriFlix"
       role="img"
     >
       <g fill="#E50914" fontFamily="Archivo, sans-serif" fontWeight="800" fontSize="27">
         <text x="6" y="30" transform="rotate(-3.5 6 30)">V</text>
         <text x="28" y="28.6" transform="rotate(-2.5 28 28.6)">O</text>
         <text x="53" y="27.6" transform="rotate(-1.5 53 27.6)">R</text>
-        <text x="76" y="27" transform="rotate(-0.5 76 27)">A</text>
-        <text x="98" y="27" transform="rotate(0.5 98 27)">C</text>
-        <text x="121" y="27.6" transform="rotate(1.5 121 27.6)">I</text>
-        <text x="134" y="28.6" transform="rotate(2.5 134 28.6)">N</text>
-        <text x="158" y="30" transform="rotate(3.5 158 30)">E</text>
+        <text x="76" y="27" transform="rotate(-0.5 76 27)">I</text>
+        <text x="89" y="27" transform="rotate(0.5 89 27)">F</text>
+        <text x="110" y="27.6" transform="rotate(1.5 110 27.6)">L</text>
+        <text x="130" y="28.6" transform="rotate(2.5 130 28.6)">I</text>
+        <text x="144" y="30" transform="rotate(3.5 144 30)">X</text>
       </g>
     </svg>
   );
@@ -268,7 +268,7 @@ export function Navbar({
                   role="combobox"
                   aria-expanded={searchOpen}
                   aria-controls="veflix-search-results"
-                  aria-label="Search VoraCine catalog"
+                  aria-label="Search VoriFlix catalog"
                   value={searchQuery}
                   onChange={(e) => onSearchChange(e.target.value)}
                   onKeyDown={handleInputKeyDown}

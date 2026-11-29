@@ -161,8 +161,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       const snap = await getDoc(userRef);
       if (!snap.exists()) {
-        const cleanName = (firebaseUser.displayName || firebaseUser.email?.split('@')[0] || 'VoraCine Member').slice(0, 80);
-        const cleanEmail = (firebaseUser.email || 'member@voracine.app').slice(0, 254);
+        const cleanName = (firebaseUser.displayName || firebaseUser.email?.split('@')[0] || 'VoriFlix Member').slice(0, 80);
+        const cleanEmail = (firebaseUser.email || 'member@voriflix.app').slice(0, 254);
 
         const initialDoc = {
           uid: firebaseUser.uid,
@@ -216,7 +216,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           const data = snapshot.data();
           setProfile({
             uid: String(data.uid || user.uid),
-            displayName: String(data.displayName || user.displayName || 'VoraCine Member'),
+            displayName: String(data.displayName || user.displayName || 'VoriFlix Member'),
             email: String(data.email || user.email || ''),
             bio: String(data.bio || ''),
             preferredLanguage: (['en', 'hi', 'es', 'ja'].includes(data.preferredLanguage)
@@ -364,7 +364,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       await updateProfile(user, { displayName: sanitizedName });
       await updateDoc(userRef, {
         displayName: sanitizedName,
-        email: (user.email || 'member@voracine.app').slice(0, 254),
+        email: (user.email || 'member@voriflix.app').slice(0, 254),
         bio: sanitizedBio,
         preferredLanguage: updates.preferredLanguage,
         autoplayPreview: updates.autoplayPreview,

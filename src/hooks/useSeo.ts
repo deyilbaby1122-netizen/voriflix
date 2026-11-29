@@ -12,7 +12,7 @@ interface UseSeoOptions {
 }
 
 const DEFAULT_KEYWORDS =
-  'VoraCine, watch movies online, stream TV shows, streaming platform, online cinema, HD movies, action movies, drama films, comedy, horror, fantasy, watchlist';
+  'VoriFlix, watch movies online, stream TV shows, streaming platform, online cinema, HD movies, action movies, drama films, comedy, horror, fantasy, watchlist';
 
 function toIsoDuration(runtime: string): string {
   const hoursMatch = runtime.match(/(\d+)h/);
@@ -62,10 +62,10 @@ export function useSeo({
     const baseUrl = `${origin}${window.location.pathname}`;
     const defaultImage = `${origin}/assets/aistudio/ramayana_510a1f66.png`;
 
-    let pageTitle = 'VoraCine — Watch Movies & TV Shows Online';
+    let pageTitle = 'VoriFlix — Watch Movies & TV Shows Online';
     let ogType = 'website';
     let description =
-      'Watch movies and TV shows online in HD on VoraCine. Stream trending action thrillers, drama epics, comedy, horror, and curated documentaries anytime.';
+      'Watch movies and TV shows online in HD on VoriFlix. Stream trending action thrillers, drama epics, comedy, horror, and curated documentaries anytime.';
     let keywords = `${DEFAULT_KEYWORDS}, Ramayana Part 1, Godzilla Minus Zero, Baaghi 4, Wildwood`;
     let ogImage = defaultImage;
     let canonicalUrl = baseUrl;
@@ -73,11 +73,11 @@ export function useSeo({
 
     if (activePage === 'details') {
       ogType = 'video.movie';
-      pageTitle = `${selectedMovie.title} (${selectedMovie.year}) — Watch on VoraCine`;
+      pageTitle = `${selectedMovie.title} (${selectedMovie.year}) — Watch on VoriFlix`;
       description = clampMetaDescription(
-        `Stream ${selectedMovie.title} (${selectedMovie.year}) on VoraCine. ${selectedMovie.synopsis}`
+        `Stream ${selectedMovie.title} (${selectedMovie.year}) on VoriFlix. ${selectedMovie.synopsis}`
       );
-      keywords = `${selectedMovie.title}, watch ${selectedMovie.title} online, ${selectedMovie.tags.join(', ')}, ${selectedMovie.director}, VoraCine`;
+      keywords = `${selectedMovie.title}, watch ${selectedMovie.title} online, ${selectedMovie.tags.join(', ')}, ${selectedMovie.director}, VoriFlix`;
       ogImage = `${origin}${selectedMovie.thumbnailUrl}`;
       canonicalUrl = `${baseUrl}?movie=${selectedMovie.imdbId}`;
 
@@ -117,7 +117,7 @@ export function useSeo({
               {
                 '@type': 'ListItem',
                 position: 1,
-                name: 'VoraCine',
+                name: 'VoriFlix',
                 item: baseUrl,
               },
               {
@@ -139,9 +139,9 @@ export function useSeo({
     } else if (activePage === 'browse') {
       const catLabel =
         browseCategory === 'All' ? 'Movies & TV Shows' : `${browseCategory} Movies & Shows`;
-      pageTitle = `VoraCine — Browse ${catLabel} Online`;
+      pageTitle = `VoriFlix — Browse ${catLabel} Online`;
       description = clampMetaDescription(
-        `Browse and stream ${catLabel.toLowerCase()} on VoraCine. Filter by genre, rating, and release year to watch HD cinema instantly.`
+        `Browse and stream ${catLabel.toLowerCase()} on VoriFlix. Filter by genre, rating, and release year to watch HD cinema instantly.`
       );
       keywords = `${browseCategory} movies, watch ${browseCategory.toLowerCase()} online, ${DEFAULT_KEYWORDS}`;
       canonicalUrl = `${baseUrl}?browse=${encodeURIComponent(browseCategory)}`;
@@ -161,7 +161,7 @@ export function useSeo({
               {
                 '@type': 'ListItem',
                 position: 1,
-                name: 'VoraCine',
+                name: 'VoriFlix',
                 item: baseUrl,
               },
               {
@@ -175,9 +175,9 @@ export function useSeo({
         ],
       };
     } else if (activePage === 'mylist') {
-      pageTitle = 'VoraCine — My Watchlist & Saved Movies';
+      pageTitle = 'VoriFlix — My Watchlist & Saved Movies';
       description =
-        'Manage your personal VoraCine watchlist, mark watched movies and TV shows, and resume streaming anytime on mobile or desktop.';
+        'Manage your personal VoriFlix watchlist, mark watched movies and TV shows, and resume streaming anytime on mobile or desktop.';
       canonicalUrl = `${baseUrl}?page=mylist`;
       jsonLdPayload = {
         '@context': 'https://schema.org',
@@ -189,10 +189,10 @@ export function useSeo({
     } else if (activePage === 'signin' || activePage === 'signup') {
       pageTitle =
         activePage === 'signin'
-          ? 'VoraCine — Sign In to Watch Movies Online'
-          : 'VoraCine — Create Your Streaming Account';
+          ? 'VoriFlix — Sign In to Watch Movies Online'
+          : 'VoriFlix — Create Your Streaming Account';
       description =
-        'Sign in or join VoraCine to sync your watchlist, save viewing progress across devices, and stream curated HD movies anytime.';
+        'Sign in or join VoriFlix to sync your watchlist, save viewing progress across devices, and stream curated HD movies anytime.';
       jsonLdPayload = {
         '@context': 'https://schema.org',
         '@type': 'WebPage',
@@ -201,9 +201,9 @@ export function useSeo({
         url: baseUrl,
       };
     } else if (activePage === 'profile') {
-      pageTitle = 'VoraCine — Profile & Streaming Preferences';
+      pageTitle = 'VoriFlix — Profile & Streaming Preferences';
       description =
-        'Customize your VoraCine profile, preferred streaming language, playback settings, and personal movie watchlist.';
+        'Customize your VoriFlix profile, preferred streaming language, playback settings, and personal movie watchlist.';
       jsonLdPayload = {
         '@context': 'https://schema.org',
         '@type': 'WebPage',
@@ -215,7 +215,7 @@ export function useSeo({
       jsonLdPayload = {
         '@context': 'https://schema.org',
         '@type': 'ItemList',
-        name: 'VoraCine Trending Movies & Cinema Catalog',
+        name: 'VoriFlix Trending Movies & Cinema Catalog',
         itemListElement: movies.map((movie, idx) => ({
           '@type': 'ListItem',
           position: idx + 1,

@@ -12,7 +12,7 @@ export default function handler(req, res) {
       ? `${proto}://${host}`
       : process.env.VERCEL_PROJECT_PRODUCTION_URL
       ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-      : 'https://voracine.vercel.app');
+      : 'https://voriflix.vercel.app');
 
   const body = [
     'User-agent: *',

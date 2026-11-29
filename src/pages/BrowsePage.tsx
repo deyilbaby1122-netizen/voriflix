@@ -73,7 +73,7 @@ export function BrowsePage({
     <div className="mx-auto min-h-screen max-w-[1440px] px-6 pt-28 pb-20 md:px-12">
       <div className="flex flex-col gap-6 border-b border-white/10 pb-8 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p className="text-xs font-semibold text-[#E50914]">VoraCine Catalog</p>
+          <p className="text-xs font-semibold text-[#E50914]">VoriFlix Catalog</p>
           <h1 className="mt-1 font-display text-3xl font-extrabold tracking-tight text-white md:text-4xl">
             Browse Movies
           </h1>

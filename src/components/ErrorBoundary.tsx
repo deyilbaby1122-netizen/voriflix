@@ -31,7 +31,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
       return (
         <div className="flex min-h-screen flex-col items-center justify-center bg-[#08080A] px-6 text-center text-white">
           <p className="font-display text-2xl font-extrabold tracking-tight text-[#E50914]">
-            VORACINE
+            VORIFLIX
           </p>
           <h1 className="mt-4 font-display text-2xl font-bold">
             Something went wrong
@@ -44,7 +44,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
             onClick={() => window.location.reload()}
             className="mt-6 cursor-pointer rounded-md bg-[#E50914] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#F40612]"
           >
-            Reload VoraCine
+            Reload VoriFlix
           </button>
         </div>
       );
