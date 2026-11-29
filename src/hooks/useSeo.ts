@@ -12,7 +12,7 @@ interface UseSeoOptions {
 }
 
 const DEFAULT_KEYWORDS =
-  'VeloraStream, watch movies online, stream TV shows, streaming platform, online cinema, HD movies, action movies, drama films, comedy, horror, fantasy, watchlist';
+  'VoraCine, watch movies online, stream TV shows, streaming platform, online cinema, HD movies, action movies, drama films, comedy, horror, fantasy, watchlist';
 
 function toIsoDuration(runtime: string): string {
   const hoursMatch = runtime.match(/(\d+)h/);
@@ -62,10 +62,10 @@ export function useSeo({
     const baseUrl = `${origin}${window.location.pathname}`;
     const defaultImage = `${origin}/assets/aistudio/ramayana_510a1f66.png`;
 
-    let pageTitle = 'VeloraStream — Watch Movies & TV Shows Online';
+    let pageTitle = 'VoraCine — Watch Movies & TV Shows Online';
     let ogType = 'website';
     let description =
-      'Watch movies and TV shows online in HD on VeloraStream. Stream trending action thrillers, drama epics, comedy, horror, and curated documentaries anytime.';
+      'Watch movies and TV shows online in HD on VoraCine. Stream trending action thrillers, drama epics, comedy, horror, and curated documentaries anytime.';
     let keywords = `${DEFAULT_KEYWORDS}, Ramayana Part 1, Godzilla Minus Zero, Baaghi 4, Wildwood`;
     let ogImage = defaultImage;
     let canonicalUrl = baseUrl;
@@ -73,63 +73,111 @@ export function useSeo({
 
     if (activePage === 'details') {
       ogType = 'video.movie';
-      pageTitle = `${selectedMovie.title} (${selectedMovie.year}) — Watch on VeloraStream`;
+      pageTitle = `${selectedMovie.title} (${selectedMovie.year}) — Watch on VoraCine`;
       description = clampMetaDescription(
-        `Stream ${selectedMovie.title} (${selectedMovie.year}) on VeloraStream. ${selectedMovie.synopsis}`
+        `Stream ${selectedMovie.title} (${selectedMovie.year}) on VoraCine. ${selectedMovie.synopsis}`
       );
-      keywords = `${selectedMovie.title}, watch ${selectedMovie.title} online, ${selectedMovie.tags.join(', ')}, ${selectedMovie.director}, VeloraStream`;
+      keywords = `${selectedMovie.title}, watch ${selectedMovie.title} online, ${selectedMovie.tags.join(', ')}, ${selectedMovie.director}, VoraCine`;
       ogImage = `${origin}${selectedMovie.thumbnailUrl}`;
       canonicalUrl = `${baseUrl}?movie=${selectedMovie.imdbId}`;
 
       jsonLdPayload = {
         '@context': 'https://schema.org',
-        '@type': 'Movie',
-        name: selectedMovie.title,
-        description: selectedMovie.synopsis,
-        image: ogImage,
-        url: canonicalUrl,
-        sameAs: `https://www.imdb.com/title/${selectedMovie.imdbId}/`,
-        datePublished: String(selectedMovie.year),
-        duration: toIsoDuration(selectedMovie.runtime),
-        contentRating: selectedMovie.maturity,
-        genre: selectedMovie.tags,
-        director: {
-          '@type': 'Person',
-          name: selectedMovie.director,
-        },
-        actor: selectedMovie.cast.map((actorName) => ({
-          '@type': 'Person',
-          name: actorName,
-        })),
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: selectedMovie.rating,
-          bestRating: '10',
-          worstRating: '1',
-          ratingCount: 1200,
-        },
+        '@graph': [
+          {
+            '@type': 'Movie',
+            name: selectedMovie.title,
+            description: selectedMovie.synopsis,
+            image: ogImage,
+            url: canonicalUrl,
+            sameAs: `https://www.imdb.com/title/${selectedMovie.imdbId}/`,
+            datePublished: String(selectedMovie.year),
+            duration: toIsoDuration(selectedMovie.runtime),
+            contentRating: selectedMovie.maturity,
+            genre: selectedMovie.tags,
+            director: {
+              '@type': 'Person',
+              name: selectedMovie.director,
+            },
+            actor: selectedMovie.cast.map((actorName) => ({
+              '@type': 'Person',
+              name: actorName,
+            })),
+            aggregateRating: {
+              '@type': 'AggregateRating',
+              ratingValue: selectedMovie.rating,
+              bestRating: '10',
+              worstRating: '1',
+              ratingCount: 1200,
+            },
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              {
+                '@type': 'ListItem',
+                position: 1,
+                name: 'VoraCine',
+                item: baseUrl,
+              },
+              {
+                '@type': 'ListItem',
+                position: 2,
+                name: selectedMovie.category,
+                item: `${baseUrl}?browse=${encodeURIComponent(selectedMovie.category)}`,
+              },
+              {
+                '@type': 'ListItem',
+                position: 3,
+                name: selectedMovie.title,
+                item: canonicalUrl,
+              },
+            ],
+          },
+        ],
       };
     } else if (activePage === 'browse') {
       const catLabel =
         browseCategory === 'All' ? 'Movies & TV Shows' : `${browseCategory} Movies & Shows`;
-      pageTitle = `VeloraStream — Browse ${catLabel} Online`;
+      pageTitle = `VoraCine — Browse ${catLabel} Online`;
       description = clampMetaDescription(
-        `Browse and stream ${catLabel.toLowerCase()} on VeloraStream. Filter by genre, rating, and release year to watch HD cinema instantly.`
+        `Browse and stream ${catLabel.toLowerCase()} on VoraCine. Filter by genre, rating, and release year to watch HD cinema instantly.`
       );
       keywords = `${browseCategory} movies, watch ${browseCategory.toLowerCase()} online, ${DEFAULT_KEYWORDS}`;
       canonicalUrl = `${baseUrl}?browse=${encodeURIComponent(browseCategory)}`;
 
       jsonLdPayload = {
         '@context': 'https://schema.org',
-        '@type': 'CollectionPage',
-        name: pageTitle,
-        description,
-        url: canonicalUrl,
+        '@graph': [
+          {
+            '@type': 'CollectionPage',
+            name: pageTitle,
+            description,
+            url: canonicalUrl,
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              {
+                '@type': 'ListItem',
+                position: 1,
+                name: 'VoraCine',
+                item: baseUrl,
+              },
+              {
+                '@type': 'ListItem',
+                position: 2,
+                name: catLabel,
+                item: canonicalUrl,
+              },
+            ],
+          },
+        ],
       };
     } else if (activePage === 'mylist') {
-      pageTitle = 'VeloraStream — My Watchlist & Saved Movies';
+      pageTitle = 'VoraCine — My Watchlist & Saved Movies';
       description =
-        'Manage your personal VeloraStream watchlist, mark watched movies and TV shows, and resume streaming anytime on mobile or desktop.';
+        'Manage your personal VoraCine watchlist, mark watched movies and TV shows, and resume streaming anytime on mobile or desktop.';
       canonicalUrl = `${baseUrl}?page=mylist`;
       jsonLdPayload = {
         '@context': 'https://schema.org',
@@ -141,10 +189,10 @@ export function useSeo({
     } else if (activePage === 'signin' || activePage === 'signup') {
       pageTitle =
         activePage === 'signin'
-          ? 'VeloraStream — Sign In to Watch Movies Online'
-          : 'VeloraStream — Create Your Streaming Account';
+          ? 'VoraCine — Sign In to Watch Movies Online'
+          : 'VoraCine — Create Your Streaming Account';
       description =
-        'Sign in or join VeloraStream to sync your watchlist, save viewing progress across devices, and stream curated HD movies anytime.';
+        'Sign in or join VoraCine to sync your watchlist, save viewing progress across devices, and stream curated HD movies anytime.';
       jsonLdPayload = {
         '@context': 'https://schema.org',
         '@type': 'WebPage',
@@ -153,9 +201,9 @@ export function useSeo({
         url: baseUrl,
       };
     } else if (activePage === 'profile') {
-      pageTitle = 'VeloraStream — Profile & Streaming Preferences';
+      pageTitle = 'VoraCine — Profile & Streaming Preferences';
       description =
-        'Customize your VeloraStream profile, preferred streaming language, playback settings, and personal movie watchlist.';
+        'Customize your VoraCine profile, preferred streaming language, playback settings, and personal movie watchlist.';
       jsonLdPayload = {
         '@context': 'https://schema.org',
         '@type': 'WebPage',
@@ -167,7 +215,7 @@ export function useSeo({
       jsonLdPayload = {
         '@context': 'https://schema.org',
         '@type': 'ItemList',
-        name: 'VeloraStream Trending Movies & Cinema Catalog',
+        name: 'VoraCine Trending Movies & Cinema Catalog',
         itemListElement: movies.map((movie, idx) => ({
           '@type': 'ListItem',
           position: idx + 1,

@@ -5,7 +5,15 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
-      "source": "/((?!assets/|src/assets/|favicon\\.svg|robots\\.txt|sitemap\\.xml).*)",
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    },
+    {
+      "source": "/robots.txt",
+      "destination": "/api/robots"
+    },
+    {
+      "source": "/((?!api/|assets/|src/assets/|favicon\\.svg|site\\.webmanifest|robots\\.txt|sitemap\\.xml).*)",
       "destination": "/index.html"
     }
   ],
@@ -29,11 +37,11 @@
       ]
     },
     {
-      "source": "/sitemap.xml",
+      "source": "/site.webmanifest",
       "headers": [
         {
           "key": "Content-Type",
-          "value": "application/xml; charset=utf-8"
+          "value": "application/manifest+json; charset=utf-8"
         },
         {
           "key": "Cache-Control",

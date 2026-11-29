@@ -1,0 +1,17 @@
+{
+  "name": "VoraCine — Watch Movies & TV Shows Online",
+  "short_name": "VoraCine",
+  "description": "Watch movies and TV shows online in HD on VoraCine. Stream trending action thrillers, drama epics, comedy, horror, and curated documentaries.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#08080A",
+  "theme_color": "#08080A",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
