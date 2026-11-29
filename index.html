@@ -2,19 +2,25 @@
 <html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>VEFLIX</title>
-    <meta name="theme-color" content="#000000" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>VEFLIX — Watch Movies &amp; TV Shows Online</title>
+    <meta name="theme-color" content="#08080A" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="VEFLIX" />
+    <meta name="format-detection" content="telephone=no" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="shortcut icon" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/favicon.svg" />
     <meta
       name="description"
-      content="Stream epic blockbusters, action thrillers, fantasy adventures, and curated documentaries on VEFLIX. Search genres, watch instantly, and build your watchlist."
+      content="Watch movies and TV shows online in HD on VEFLIX. Stream trending action thrillers, drama epics, comedy, horror, and curated documentaries anytime."
     />
     <meta
       name="keywords"
-      content="VEFLIX, stream movies online, curated cinema, Ramayana Part 1, Godzilla Minus Zero, Baaghi 4, Wildwood, The Raja Saab, He-Man, movie streaming, watchlist"
+      content="VEFLIX, watch movies online, stream TV shows, streaming platform, online cinema, HD movies, action movies, drama films, comedy, horror, fantasy, watchlist, Ramayana Part 1, Godzilla Minus Zero, Baaghi 4, Wildwood, The Raja Saab"
     />
     <meta name="author" content="VEFLIX" />
     <meta
@@ -23,45 +29,73 @@
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="VEFLIX" />
-    <meta property="og:title" content="VEFLIX — Stream Curated Movies & Cinema Online" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="VEFLIX — Watch Movies &amp; TV Shows Online" />
     <meta
       property="og:description"
-      content="Stream epic blockbusters, action thrillers, fantasy adventures, and curated documentaries on VEFLIX. Search genres, watch instantly, and build your watchlist."
+      content="Watch movies and TV shows online in HD on VEFLIX. Stream trending action thrillers, drama epics, comedy, horror, and curated documentaries anytime."
     />
     <meta property="og:image" content="/assets/aistudio/ramayana_510a1f66.png" />
-    <meta property="og:image:alt" content="VEFLIX Curated Streaming Cinema" />
+    <meta property="og:image:alt" content="VEFLIX — Stream Movies and TV Shows Online" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="VEFLIX — Stream Curated Movies & Cinema Online" />
+    <meta name="twitter:title" content="VEFLIX — Watch Movies &amp; TV Shows Online" />
     <meta
       name="twitter:description"
-      content="Stream epic blockbusters, action thrillers, fantasy adventures, and curated documentaries on VEFLIX. Search genres, watch instantly, and build your watchlist."
+      content="Watch movies and TV shows online in HD on VEFLIX. Stream trending action thrillers, drama epics, comedy, horror, and curated documentaries anytime."
     />
     <meta name="twitter:image" content="/assets/aistudio/ramayana_510a1f66.png" />
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "VEFLIX",
-        "applicationCategory": "EntertainmentApplication",
-        "operatingSystem": "All",
-        "description": "Stream epic blockbusters, action thrillers, fantasy adventures, and curated documentaries on VEFLIX.",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        }
-      }
-    </script>
+    <link rel="dns-prefetch" href="https://bingeapi.st" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "name": "VEFLIX",
+            "logo": "/favicon.svg"
+          },
+          {
+            "@type": "WebSite",
+            "name": "VEFLIX",
+            "description": "Watch movies and TV shows online in HD on VEFLIX.",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": "/?q={search_term_string}",
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "WebApplication",
+            "name": "VEFLIX",
+            "applicationCategory": "EntertainmentApplication",
+            "operatingSystem": "All",
+            "description": "Watch movies and TV shows online in HD on VEFLIX. Stream trending action thrillers, drama epics, comedy, horror, and documentaries anytime.",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          }
+        ]
+      }
+    </script>
   </head>
-  <body class="bg-[#050505] text-zinc-100 antialiased selection:bg-[#E50914] selection:text-white">
+  <body class="bg-[#08080A] text-zinc-100 antialiased selection:bg-[#E50914] selection:text-white">
     <div id="root"></div>
+    <noscript>
+      <main>
+        <h1>VEFLIX — Watch Movies &amp; TV Shows Online</h1>
+        <p>
+          Stream trending movies, action thrillers, drama epics, fantasy adventures, horror comedies, and documentaries on VEFLIX. Enable JavaScript to browse categories, search titles, and manage your watchlist.
+        </p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

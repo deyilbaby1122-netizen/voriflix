@@ -11,12 +11,21 @@ interface UseSeoOptions {
   language: AppLanguage;
 }
 
+const DEFAULT_KEYWORDS =
+  'VEFLIX, watch movies online, stream TV shows, streaming platform, online cinema, HD movies, action movies, drama films, comedy, horror, fantasy, watchlist';
+
 function toIsoDuration(runtime: string): string {
   const hoursMatch = runtime.match(/(\d+)h/);
   const minsMatch = runtime.match(/(\d+)m/);
   const hours = hoursMatch ? Number(hoursMatch[1]) : 0;
   const mins = minsMatch ? Number(minsMatch[1]) : 0;
   return `PT${hours > 0 ? `${hours}H` : ''}${mins > 0 ? `${mins}M` : ''}`;
+}
+
+function clampMetaDescription(text: string): string {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  if (clean.length <= 160) return clean;
+  return `${clean.slice(0, 157).trimEnd()}...`;
 }
 
 function upsertMetaTag(attrName: 'name' | 'property', attrValue: string, content: string) {
@@ -53,18 +62,22 @@ export function useSeo({
     const baseUrl = `${origin}${window.location.pathname}`;
     const defaultImage = `${origin}/assets/aistudio/ramayana_510a1f66.png`;
 
+    let pageTitle = 'VEFLIX — Watch Movies & TV Shows Online';
     let ogType = 'website';
-    let ogTitle = 'VEFLIX — Stream Curated Movies & Cinema Online';
     let description =
-      'Stream epic blockbusters, action thrillers, fantasy adventures, and curated documentaries on VEFLIX. Search genres, watch instantly, and build your watchlist.';
+      'Watch movies and TV shows online in HD on VEFLIX. Stream trending action thrillers, drama epics, comedy, horror, and curated documentaries anytime.';
+    let keywords = `${DEFAULT_KEYWORDS}, Ramayana Part 1, Godzilla Minus Zero, Baaghi 4, Wildwood`;
     let ogImage = defaultImage;
     let canonicalUrl = baseUrl;
     let jsonLdPayload: Record<string, unknown>;
 
     if (activePage === 'details') {
       ogType = 'video.movie';
-      ogTitle = `${selectedMovie.title} (${selectedMovie.year}) — Watch on VEFLIX`;
-      description = selectedMovie.synopsis.slice(0, 158);
+      pageTitle = `${selectedMovie.title} (${selectedMovie.year}) — Watch on VEFLIX`;
+      description = clampMetaDescription(
+        `Stream ${selectedMovie.title} (${selectedMovie.year}) on VEFLIX. ${selectedMovie.synopsis}`
+      );
+      keywords = `${selectedMovie.title}, watch ${selectedMovie.title} online, ${selectedMovie.tags.join(', ')}, ${selectedMovie.director}, VEFLIX streaming`;
       ogImage = `${origin}${selectedMovie.thumbnailUrl}`;
       canonicalUrl = `${baseUrl}?movie=${selectedMovie.imdbId}`;
 
@@ -97,26 +110,56 @@ export function useSeo({
         },
       };
     } else if (activePage === 'browse') {
-      const catLabel = browseCategory === 'All' ? 'All Movies & Genres' : `${browseCategory} Movies`;
-      ogTitle = `VEFLIX — Browse ${catLabel}`;
-      description = `Explore ${catLabel.toLowerCase()} streaming on VEFLIX. Filter by rating, release year, and genre to discover your next favorite film.`;
+      const catLabel =
+        browseCategory === 'All' ? 'Movies & TV Shows' : `${browseCategory} Movies & Shows`;
+      pageTitle = `VEFLIX — Browse ${catLabel} Online`;
+      description = clampMetaDescription(
+        `Browse and stream ${catLabel.toLowerCase()} on VEFLIX. Filter by genre, rating, and release year to watch HD cinema instantly.`
+      );
+      keywords = `${browseCategory} movies, watch ${browseCategory.toLowerCase()} online, ${DEFAULT_KEYWORDS}`;
       canonicalUrl = `${baseUrl}?browse=${encodeURIComponent(browseCategory)}`;
 
       jsonLdPayload = {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
-        name: `VEFLIX — ${catLabel}`,
+        name: pageTitle,
         description,
         url: canonicalUrl,
       };
     } else if (activePage === 'mylist') {
-      ogTitle = 'VEFLIX — My Watchlist & Saved Cinema';
+      pageTitle = 'VEFLIX — My Watchlist & Saved Movies';
       description =
-        'Manage your personal VEFLIX watchlist, track watched films, and resume playback anytime across devices.';
+        'Manage your personal VEFLIX watchlist, mark watched movies and TV shows, and resume streaming anytime on mobile or desktop.';
+      canonicalUrl = `${baseUrl}?page=mylist`;
       jsonLdPayload = {
         '@context': 'https://schema.org',
         '@type': 'WebPage',
-        name: ogTitle,
+        name: pageTitle,
+        description,
+        url: canonicalUrl,
+      };
+    } else if (activePage === 'signin' || activePage === 'signup') {
+      pageTitle =
+        activePage === 'signin'
+          ? 'VEFLIX — Sign In to Watch Movies Online'
+          : 'VEFLIX — Create Your Streaming Account';
+      description =
+        'Sign in or join VEFLIX to sync your watchlist, save viewing progress across devices, and stream curated HD movies anytime.';
+      jsonLdPayload = {
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        name: pageTitle,
+        description,
+        url: baseUrl,
+      };
+    } else if (activePage === 'profile') {
+      pageTitle = 'VEFLIX — Profile & Streaming Preferences';
+      description =
+        'Customize your VEFLIX profile, preferred streaming language, playback settings, and personal movie watchlist.';
+      jsonLdPayload = {
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        name: pageTitle,
         description,
         url: baseUrl,
       };
@@ -124,10 +167,11 @@ export function useSeo({
       jsonLdPayload = {
         '@context': 'https://schema.org',
         '@type': 'ItemList',
-        name: 'VEFLIX Top Streaming Catalog',
+        name: 'VEFLIX Trending Movies & Cinema Catalog',
         itemListElement: movies.map((movie, idx) => ({
           '@type': 'ListItem',
           position: idx + 1,
+          url: `${baseUrl}?movie=${movie.imdbId}`,
           item: {
             '@type': 'Movie',
             name: movie.title,
@@ -144,14 +188,16 @@ export function useSeo({
       };
     }
 
+    document.title = pageTitle;
     upsertCanonical(canonicalUrl);
     upsertMetaTag('name', 'description', description);
+    upsertMetaTag('name', 'keywords', keywords);
     upsertMetaTag('property', 'og:type', ogType);
-    upsertMetaTag('property', 'og:title', ogTitle);
+    upsertMetaTag('property', 'og:title', pageTitle);
     upsertMetaTag('property', 'og:description', description);
     upsertMetaTag('property', 'og:url', canonicalUrl);
     upsertMetaTag('property', 'og:image', ogImage);
-    upsertMetaTag('name', 'twitter:title', ogTitle);
+    upsertMetaTag('name', 'twitter:title', pageTitle);
     upsertMetaTag('name', 'twitter:description', description);
     upsertMetaTag('name', 'twitter:image', ogImage);
 

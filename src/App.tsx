@@ -130,14 +130,48 @@ function VeflixAppContent() {
     []
   );
 
-  const [activePage, setActivePage] = useState<AppPage>('home');
-  const [browseCategory, setBrowseCategory] = useState<'All' | GenreCategory>('All');
-  const [selectedDetailMovie, setSelectedDetailMovie] = useState<Movie>(MOVIES[0]);
+  const initialUrlParams = useMemo(() => {
+    try {
+      return new URLSearchParams(window.location.search);
+    } catch {
+      return new URLSearchParams();
+    }
+  }, []);
+
+  const [activePage, setActivePage] = useState<AppPage>(() => {
+    const movieId = initialUrlParams.get('movie');
+    if (movieId && MOVIES.some((m) => m.imdbId === movieId)) return 'details';
+    if (initialUrlParams.has('browse')) return 'browse';
+    if (initialUrlParams.get('page') === 'mylist') return 'mylist';
+    return 'home';
+  });
+
+  const [browseCategory, setBrowseCategory] = useState<'All' | GenreCategory>(() => {
+    const raw = initialUrlParams.get('browse');
+    const valid: ('All' | GenreCategory)[] = [
+      'All',
+      'Action',
+      'Comedy',
+      'Drama',
+      'Horror',
+      'Sci-Fi',
+      'Fantasy',
+      'Documentary',
+    ];
+    return raw && valid.includes(raw as 'All' | GenreCategory)
+      ? (raw as 'All' | GenreCategory)
+      : 'All';
+  });
+
+  const [selectedDetailMovie, setSelectedDetailMovie] = useState<Movie>(() => {
+    const movieId = initialUrlParams.get('movie');
+    return MOVIES.find((m) => m.imdbId === movieId) ?? MOVIES[0];
+  });
   const [heroMovie, setHeroMovie] = useState<Movie>(featuredMovies[0] ?? MOVIES[0]);
   const [heroAutoplayPaused, setHeroAutoplayPaused] = useState(false);
 
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchOpen, setSearchOpen] = useState(() => Boolean(initialUrlParams.get('q')));
+  const [searchQuery, setSearchQuery] = useState(() => initialUrlParams.get('q') ?? '');
   const [scrolled, setScrolled] = useState(false);
   const [playingMovie, setPlayingMovie] = useState<Movie | null>(null);
 
@@ -173,6 +207,23 @@ function VeflixAppContent() {
     movies: MOVIES,
     language,
   });
+
+  useEffect(() => {
+    try {
+      const nextUrl = new URL(window.location.href);
+      nextUrl.search = '';
+      if (activePage === 'details') {
+        nextUrl.searchParams.set('movie', selectedDetailMovie.imdbId);
+      } else if (activePage === 'browse') {
+        nextUrl.searchParams.set('browse', browseCategory);
+      } else if (activePage === 'mylist') {
+        nextUrl.searchParams.set('page', 'mylist');
+      }
+      window.history.replaceState(null, '', nextUrl.pathname + nextUrl.search);
+    } catch {
+      // Ignore history API restrictions
+    }
+  }, [activePage, browseCategory, selectedDetailMovie.imdbId]);
 
   useEffect(() => {
     const autoplayEnabled = profile?.autoplayPreview ?? true;
@@ -501,7 +552,7 @@ function VeflixAppContent() {
           </div>
 
           <div>
-            <h3 className="text-xs font-semibold text-zinc-300">Explore</h3>
+            <h2 className="text-xs font-semibold text-zinc-300">Explore</h2>
             <ul className="mt-3 space-y-2 text-xs text-zinc-500">
               <li>
                 <button
@@ -537,7 +588,7 @@ function VeflixAppContent() {
           </div>
 
           <div>
-            <h3 className="text-xs font-semibold text-zinc-300">Genres</h3>
+            <h2 className="text-xs font-semibold text-zinc-300">Genres</h2>
             <ul className="mt-3 space-y-2 text-xs text-zinc-500">
               {(['Action', 'Comedy', 'Drama', 'Horror'] as GenreCategory[]).map((cat) => (
                 <li key={cat}>
@@ -557,7 +608,7 @@ function VeflixAppContent() {
           </div>
 
           <div>
-            <h3 className="text-xs font-semibold text-zinc-300">Account</h3>
+            <h2 className="text-xs font-semibold text-zinc-300">Account</h2>
             <ul className="mt-3 space-y-2 text-xs text-zinc-500">
               {user ? (
                 <li>

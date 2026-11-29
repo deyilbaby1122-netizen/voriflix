@@ -30,7 +30,10 @@ export function MovieArtwork({
     return (
       <img
         src={imgSrc}
-        alt={`${movie.title} (${movie.year})`}
+        alt={`${movie.title} (${movie.year}) — ${movie.genre}`}
+        loading={variant === 'hero' ? 'eager' : 'lazy'}
+        decoding="async"
+        fetchPriority={variant === 'hero' ? 'high' : 'auto'}
         referrerPolicy="no-referrer"
         onError={() => {
           if (imgSrc !== movie.thumbnailUrl && movie.thumbnailUrl) {
