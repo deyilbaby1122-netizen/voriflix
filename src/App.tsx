@@ -9,6 +9,7 @@ import { TheaterPlayerModal } from './components/TheaterPlayerModal';
 import { AuthProvider, useAuth, type WatchlistEntry } from './context/AuthContext';
 import { MOVIES, type GenreCategory, type Movie } from './data/movies';
 import { TRANSLATIONS, type AppLanguage } from './data/translations';
+import { useSeo } from './hooks/useSeo';
 import { AuthPage } from './pages/AuthPage';
 import { BrowsePage } from './pages/BrowsePage';
 import { MovieDetailsPage } from './pages/MovieDetailsPage';
@@ -164,6 +165,14 @@ function VeflixAppContent() {
   }, [language]);
 
   const t = TRANSLATIONS[language];
+
+  useSeo({
+    activePage,
+    browseCategory,
+    selectedMovie: selectedDetailMovie,
+    movies: MOVIES,
+    language,
+  });
 
   useEffect(() => {
     const autoplayEnabled = profile?.autoplayPreview ?? true;
