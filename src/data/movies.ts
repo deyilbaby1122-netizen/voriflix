@@ -30,6 +30,26 @@ export interface Movie {
 
 export const MOVIES: Movie[] = [
   {
+    id: 10,
+    imdbId: 'tt22084616',
+    title: 'Spider-Man: Brand New Day',
+    year: 2026,
+    runtime: '2h 25m',
+    maturity: 'PG-13',
+    rating: '8.8',
+    genre: 'Action · Sci-Fi · Adventure',
+    category: 'Action',
+    tags: ['Action', 'Sci-Fi', 'Drama'],
+    director: 'Destin Daniel Cretton',
+    cast: ['Tom Holland', 'Zendaya', 'Mark Ruffalo', 'Jon Bernthal', 'Sadie Sink'],
+    synopsis:
+      'Starting fresh with the world unaware of his secret identity, Peter Parker navigates street-level threats across New York alongside unexpected allies when a formidable new danger emerges.',
+    embedUrl: 'https://bingeapi.st/embed/movie/tt22084616',
+    thumbnailUrl: '/assets/aistudio/Screenshot_2026-12-01_121533_73a2381e.png',
+    featured: true,
+    shelves: ['trending', 'new', 'popular'],
+  },
+  {
     id: 1,
     imdbId: 'tt27988879',
     title: 'Ramayana: Part 1',

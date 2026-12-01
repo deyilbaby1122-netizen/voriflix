@@ -63,13 +63,13 @@ export function useSeo({
       ? configuredOrigin.replace(/\/+$/, '')
       : 'https://voriflix.vercel.app';
     const baseUrl = `${origin}/`;
-    const defaultImage = `${origin}/assets/aistudio/ramayana_510a1f66.png`;
+    const defaultImage = `${origin}/assets/aistudio/Screenshot_2026-12-01_121533_73a2381e.png`;
 
     let pageTitle = 'VoriFlix — Watch Movies & TV Shows Online';
     let ogType = 'website';
     let description =
-      'Watch movies and TV shows online in HD on VoriFlix. Stream trending action thrillers, drama epics, comedy, horror, and curated documentaries anytime.';
-    let keywords = `${DEFAULT_KEYWORDS}, Ramayana Part 1, Godzilla Minus Zero, Baaghi 4, Wildwood`;
+      'VoriFlix is an online movie streaming platform. Watch Spider-Man: Brand New Day, Ramayana: Part 1, Godzilla Minus Zero, action, drama, comedy, and horror in HD.';
+    let keywords = `${DEFAULT_KEYWORDS}, voriflix, Vori Flix, Spider-Man Brand New Day, Ramayana Part 1, Godzilla Minus Zero, Baaghi 4, Wildwood`;
     let ogImage = defaultImage;
     let canonicalUrl = baseUrl;
     let jsonLdPayload: Record<string, unknown>;

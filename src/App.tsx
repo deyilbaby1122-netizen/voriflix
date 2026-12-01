@@ -547,7 +547,7 @@ function VeflixAppContent() {
           <div>
             <VeflixWordmark className="h-6 w-auto" />
             <p className="mt-3 text-xs leading-relaxed text-zinc-500">
-              Fresh Entertainment. Anytime. Curated streaming cinema in widescreen theater presentation.
+              VoriFlix — Fresh Entertainment. Anytime. Stream curated movies, blockbusters, and genres in widescreen HD theater presentation.
             </p>
           </div>
 

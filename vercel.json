@@ -5,15 +5,11 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
-      "source": "/sitemap.xml",
-      "destination": "/api/sitemap"
-    },
-    {
       "source": "/robots.txt",
       "destination": "/api/robots"
     },
     {
-      "source": "/((?!api/|assets/|src/assets/|favicon\\.svg|site\\.webmanifest|robots\\.txt|sitemap\\.xml).*)",
+      "source": "/((?!api/|assets/|src/assets/|favicon\\.svg|site\\.webmanifest|robots\\.txt).*)",
       "destination": "/index.html"
     }
   ],

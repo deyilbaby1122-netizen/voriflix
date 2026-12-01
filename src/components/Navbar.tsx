@@ -156,9 +156,11 @@ export function Navbar({
         <button
           type="button"
           onClick={() => onNavigate('home')}
+          aria-label="VoriFlix Home"
           className="cursor-pointer whitespace-nowrap shrink-0 transition-transform duration-150 hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
         >
           <VeflixWordmark className="h-7 w-auto md:h-8" />
+          <span className="sr-only">VoriFlix</span>
         </button>
 
         {/* Zone 2: 4 concise single-line page navigation links */}

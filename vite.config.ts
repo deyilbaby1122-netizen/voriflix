@@ -45,13 +45,11 @@ export default defineConfig(() => {
             return;
           }
           const distDir = path.resolve(__dirname, 'dist');
-          // On Vercel builds, remove static sitemap/robots so /api/sitemap and /api/robots serve dynamic absolute URLs
+          // On Vercel builds, remove static robots.txt so /api/robots serves dynamic rules
           if (process.env.VERCEL === '1') {
-            for (const staticFile of ['sitemap.xml', 'robots.txt']) {
-              const target = path.join(distDir, staticFile);
-              if (fs.existsSync(target)) {
-                fs.rmSync(target, {force: true});
-              }
+            const target = path.join(distDir, 'robots.txt');
+            if (fs.existsSync(target)) {
+              fs.rmSync(target, {force: true});
             }
           }
         },

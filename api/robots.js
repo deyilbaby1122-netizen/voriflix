@@ -1,19 +1,23 @@
 export default function handler(_req, res) {
-  const prodHost = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
-  const baseUrl =
-    process.env.VITE_SITE_URL?.replace(/\/$/, '') ||
-    (prodHost ? `https://${prodHost.replace(/^https?:\/\//, '').replace(/\/$/, '')}` : null) ||
-    'https://voriflix.vercel.app';
-
   const body = [
-    'User-agent: *',
-    'Allow: /',
-    'Disallow: /api/',
-    '',
     'User-agent: Googlebot',
     'Allow: /',
     '',
-    `Sitemap: ${baseUrl}/sitemap.xml`,
+    'User-agent: Bingbot',
+    'Allow: /',
+    '',
+    'User-agent: Slurp',
+    'Allow: /',
+    '',
+    'User-agent: DuckDuckBot',
+    'Allow: /',
+    '',
+    'User-agent: Applebot',
+    'Allow: /',
+    '',
+    'User-agent: *',
+    'Allow: /',
+    'Disallow: /api/',
     '',
   ].join('\n');
 

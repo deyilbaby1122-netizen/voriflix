@@ -57,8 +57,8 @@ export function TheaterPlayerModal({
                 {movie.year}
               </span>
               <span aria-hidden="true" className="hidden text-zinc-600 sm:inline">·</span>
-              <span className="hidden font-mono text-xs text-zinc-500 sm:inline">
-                {movie.imdbId}
+              <span className="hidden text-xs font-medium text-zinc-400 sm:inline">
+                {movie.maturity}
               </span>
             </div>
             <p className="truncate text-xs text-zinc-400">

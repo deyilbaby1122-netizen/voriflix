@@ -138,8 +138,10 @@ export function MovieDetailsPage({
               <dd className="mt-1 text-sm font-semibold text-white">{movie.director}</dd>
             </div>
             <div>
-              <dt className="text-xs font-medium text-zinc-500">IMDb Catalog ID</dt>
-              <dd className="mt-1 font-mono text-sm text-zinc-300">{movie.imdbId}</dd>
+              <dt className="text-xs font-medium text-zinc-500">Runtime &amp; Rating</dt>
+              <dd className="mt-1 text-sm font-semibold text-zinc-200">
+                {movie.runtime} · {movie.maturity}
+              </dd>
             </div>
             <div className="sm:col-span-2">
               <dt className="text-xs font-medium text-zinc-500">Starring</dt>

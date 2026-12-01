@@ -1,8 +1,18 @@
-User-agent: *
-Allow: /
-Disallow: /api/
-
 User-agent: Googlebot
 Allow: /
 
-Sitemap: https://voriflix.vercel.app/sitemap.xml
+User-agent: Bingbot
+Allow: /
+
+User-agent: Slurp
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: *
+Allow: /
+Disallow: /api/

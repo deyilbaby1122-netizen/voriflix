@@ -4,7 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>VoriFlix — Watch Movies &amp; TV Shows Online</title>
+    <meta name="application-name" content="VoriFlix" />
     <meta name="theme-color" content="#08080A" />
+    <meta name="msapplication-TileColor" content="#08080A" />
     <meta name="color-scheme" content="dark" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -18,19 +20,24 @@
     <link rel="manifest" href="/site.webmanifest" />
     <meta
       name="description"
-      content="Watch movies and TV shows online in HD on VoriFlix. Stream trending action thrillers, drama epics, comedy, horror, and curated documentaries anytime."
+      content="VoriFlix is an online movie streaming platform. Watch Spider-Man: Brand New Day, Ramayana: Part 1, Godzilla Minus Zero, action, drama, comedy, and horror in HD."
     />
     <meta
       name="keywords"
-      content="VoriFlix, watch movies online, stream TV shows, streaming platform, online cinema, HD movies, action movies, drama films, comedy, horror, fantasy, watchlist, Ramayana Part 1, Godzilla Minus Zero, Baaghi 4, Wildwood, The Raja Saab"
+      content="VoriFlix, voriflix, Vori Flix, voriflix.vercel.app, watch movies online, stream TV shows, streaming platform, online cinema, HD movies, Spider-Man Brand New Day, Ramayana Part 1, Godzilla Minus Zero, Baaghi 4, Wildwood, The Raja Saab"
     />
     <meta name="author" content="VoriFlix" />
+    <meta name="publisher" content="VoriFlix" />
     <meta
       name="robots"
       content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
     />
     <meta
       name="googlebot"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta
+      name="bingbot"
       content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
     />
     <meta property="og:type" content="website" />
@@ -40,17 +47,20 @@
     <meta property="og:title" content="VoriFlix — Watch Movies &amp; TV Shows Online" />
     <meta
       property="og:description"
-      content="Watch movies and TV shows online in HD on VoriFlix. Stream trending action thrillers, drama epics, comedy, horror, and curated documentaries anytime."
+      content="VoriFlix is an online movie streaming platform. Watch trending action thrillers, drama epics, comedy, horror, and curated documentaries anytime in HD."
     />
-    <meta property="og:image" content="https://voriflix.vercel.app/assets/aistudio/ramayana_510a1f66.png" />
-    <meta property="og:image:alt" content="VoriFlix — Stream Movies and TV Shows Online" />
+    <meta property="og:image" content="https://voriflix.vercel.app/assets/aistudio/Screenshot_2026-12-01_121533_73a2381e.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="VoriFlix — Watch Movies and TV Shows Online" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://voriflix.vercel.app/" />
     <meta name="twitter:title" content="VoriFlix — Watch Movies &amp; TV Shows Online" />
     <meta
       name="twitter:description"
-      content="Watch movies and TV shows online in HD on VoriFlix. Stream trending action thrillers, drama epics, comedy, horror, and curated documentaries anytime."
+      content="VoriFlix is an online movie streaming platform. Watch trending action thrillers, drama epics, comedy, horror, and curated documentaries anytime in HD."
     />
-    <meta name="twitter:image" content="https://voriflix.vercel.app/assets/aistudio/ramayana_510a1f66.png" />
+    <meta name="twitter:image" content="https://voriflix.vercel.app/assets/aistudio/Screenshot_2026-12-01_121533_73a2381e.png" />
+    <meta name="twitter:image:alt" content="VoriFlix — Watch Movies and TV Shows Online" />
     <link rel="dns-prefetch" href="https://bingeapi.st" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -65,14 +75,16 @@
           {
             "@type": "Organization",
             "name": "VoriFlix",
+            "alternateName": ["Voriflix", "VORIFLIX", "Vori Flix"],
             "url": "https://voriflix.vercel.app/",
             "logo": "https://voriflix.vercel.app/favicon.svg"
           },
           {
             "@type": "WebSite",
             "name": "VoriFlix",
+            "alternateName": ["Voriflix", "VORIFLIX", "Vori Flix"],
             "url": "https://voriflix.vercel.app/",
-            "description": "Watch movies and TV shows online in HD on VoriFlix.",
+            "description": "VoriFlix — Watch movies and TV shows online in HD across action, drama, fantasy, comedy, horror, and documentaries.",
             "potentialAction": {
               "@type": "SearchAction",
               "target": "https://voriflix.vercel.app/?q={search_term_string}",
@@ -93,18 +105,40 @@
             }
           },
           {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is VoriFlix?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "VoriFlix is a fast, mobile-friendly streaming platform for watching curated HD movies including Spider-Man: Brand New Day, Ramayana: Part 1, Godzilla Minus Zero, and more."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I build a watchlist on VoriFlix?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. You can save movies to My List, filter films by genre, search instantly by cast or title, and resume playback anytime."
+                }
+              }
+            ]
+          },
+          {
             "@type": "ItemList",
             "name": "VoriFlix Featured Streaming Catalog",
             "itemListElement": [
-              { "@type": "ListItem", "position": 1, "url": "https://voriflix.vercel.app/?movie=tt27988879", "name": "Ramayana: Part 1" },
-              { "@type": "ListItem", "position": 2, "url": "https://voriflix.vercel.app/?movie=tt34384661", "name": "Godzilla Minus Zero" },
-              { "@type": "ListItem", "position": 3, "url": "https://voriflix.vercel.app/?movie=tt6203702", "name": "Baaghi 4" },
-              { "@type": "ListItem", "position": 4, "url": "https://voriflix.vercel.app/?movie=tt2056785", "name": "Wildwood" },
-              { "@type": "ListItem", "position": 5, "url": "https://voriflix.vercel.app/?movie=tt23790696", "name": "The Raja Saab" },
-              { "@type": "ListItem", "position": 6, "url": "https://voriflix.vercel.app/?movie=tt41087705", "name": "He-Man and the Masters of the Universe" },
-              { "@type": "ListItem", "position": 7, "url": "https://voriflix.vercel.app/?movie=tt39390582", "name": "Hanuman Ansh" },
-              { "@type": "ListItem", "position": 8, "url": "https://voriflix.vercel.app/?movie=tt43656794", "name": "Making Marie Antoinette" },
-              { "@type": "ListItem", "position": 9, "url": "https://voriflix.vercel.app/?movie=tt45368240", "name": "You Can See Everything" }
+              { "@type": "ListItem", "position": 1, "url": "https://voriflix.vercel.app/?movie=tt22084616", "name": "Spider-Man: Brand New Day" },
+              { "@type": "ListItem", "position": 2, "url": "https://voriflix.vercel.app/?movie=tt27988879", "name": "Ramayana: Part 1" },
+              { "@type": "ListItem", "position": 3, "url": "https://voriflix.vercel.app/?movie=tt34384661", "name": "Godzilla Minus Zero" },
+              { "@type": "ListItem", "position": 4, "url": "https://voriflix.vercel.app/?movie=tt6203702", "name": "Baaghi 4" },
+              { "@type": "ListItem", "position": 5, "url": "https://voriflix.vercel.app/?movie=tt2056785", "name": "Wildwood" },
+              { "@type": "ListItem", "position": 6, "url": "https://voriflix.vercel.app/?movie=tt23790696", "name": "The Raja Saab" },
+              { "@type": "ListItem", "position": 7, "url": "https://voriflix.vercel.app/?movie=tt41087705", "name": "He-Man and the Masters of the Universe" },
+              { "@type": "ListItem", "position": 8, "url": "https://voriflix.vercel.app/?movie=tt39390582", "name": "Hanuman Ansh" },
+              { "@type": "ListItem", "position": 9, "url": "https://voriflix.vercel.app/?movie=tt43656794", "name": "Making Marie Antoinette" },
+              { "@type": "ListItem", "position": 10, "url": "https://voriflix.vercel.app/?movie=tt45368240", "name": "You Can See Everything" }
             ]
           }
         ]
@@ -117,28 +151,29 @@
       <main>
         <h1>VoriFlix — Watch Movies &amp; TV Shows Online</h1>
         <p>
-          Stream trending movies, action thrillers, drama epics, fantasy adventures, horror comedies, and documentaries in HD on VoriFlix.
+          Welcome to VoriFlix (voriflix.vercel.app). Stream trending movies, action thrillers, drama epics, fantasy adventures, horror comedies, and documentaries in HD.
         </p>
         <nav aria-label="Genres">
           <ul>
-            <li><a href="/?browse=Action">Action Movies</a></li>
-            <li><a href="/?browse=Drama">Drama Movies</a></li>
-            <li><a href="/?browse=Comedy">Comedy Movies</a></li>
-            <li><a href="/?browse=Horror">Horror Movies</a></li>
+            <li><a href="https://voriflix.vercel.app/?browse=Action">Action Movies on VoriFlix</a></li>
+            <li><a href="https://voriflix.vercel.app/?browse=Drama">Drama Movies on VoriFlix</a></li>
+            <li><a href="https://voriflix.vercel.app/?browse=Comedy">Comedy Movies on VoriFlix</a></li>
+            <li><a href="https://voriflix.vercel.app/?browse=Horror">Horror Movies on VoriFlix</a></li>
           </ul>
         </nav>
         <section aria-label="Featured Movies">
           <h2>Featured Films on VoriFlix</h2>
           <ul>
-            <li><a href="/?movie=tt27988879">Ramayana: Part 1 (2026)</a> — Fantasy · Drama · Action</li>
-            <li><a href="/?movie=tt34384661">Godzilla Minus Zero (2026)</a> — Action · Sci-Fi · Horror</li>
-            <li><a href="/?movie=tt6203702">Baaghi 4 (2025)</a> — Action · Thriller</li>
-            <li><a href="/?movie=tt2056785">Wildwood (2026)</a> — Fantasy · Horror · Adventure</li>
-            <li><a href="/?movie=tt23790696">The Raja Saab (2026)</a> — Horror · Comedy · Fantasy</li>
-            <li><a href="/?movie=tt41087705">He-Man and the Masters of the Universe (2026)</a> — Action · Sci-Fi · Comedy</li>
-            <li><a href="/?movie=tt39390582">Hanuman Ansh (2026)</a> — Drama · Devotional</li>
-            <li><a href="/?movie=tt43656794">Making Marie Antoinette (2026)</a> — Documentary · Drama</li>
-            <li><a href="/?movie=tt45368240">You Can See Everything (2026)</a> — Documentary · Comedy</li>
+            <li><a href="https://voriflix.vercel.app/?movie=tt22084616">Spider-Man: Brand New Day (2026)</a> — Action · Sci-Fi · Adventure</li>
+            <li><a href="https://voriflix.vercel.app/?movie=tt27988879">Ramayana: Part 1 (2026)</a> — Fantasy · Drama · Action</li>
+            <li><a href="https://voriflix.vercel.app/?movie=tt34384661">Godzilla Minus Zero (2026)</a> — Action · Sci-Fi · Horror</li>
+            <li><a href="https://voriflix.vercel.app/?movie=tt6203702">Baaghi 4 (2025)</a> — Action · Thriller</li>
+            <li><a href="https://voriflix.vercel.app/?movie=tt2056785">Wildwood (2026)</a> — Fantasy · Horror · Adventure</li>
+            <li><a href="https://voriflix.vercel.app/?movie=tt23790696">The Raja Saab (2026)</a> — Horror · Comedy · Fantasy</li>
+            <li><a href="https://voriflix.vercel.app/?movie=tt41087705">He-Man and the Masters of the Universe (2026)</a> — Action · Sci-Fi · Comedy</li>
+            <li><a href="https://voriflix.vercel.app/?movie=tt39390582">Hanuman Ansh (2026)</a> — Drama · Devotional</li>
+            <li><a href="https://voriflix.vercel.app/?movie=tt43656794">Making Marie Antoinette (2026)</a> — Documentary · Drama</li>
+            <li><a href="https://voriflix.vercel.app/?movie=tt45368240">You Can See Everything (2026)</a> — Documentary · Comedy</li>
           </ul>
         </section>
       </main>
