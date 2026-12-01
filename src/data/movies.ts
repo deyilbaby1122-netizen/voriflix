@@ -7,10 +7,16 @@ export type GenreCategory =
   | 'Fantasy'
   | 'Documentary';
 
+export interface SeasonSpec {
+  season: number;
+  episodes: number;
+}
+
 export interface Movie {
   id: number;
   imdbId: string;
   title: string;
+  hindiTitle?: string;
   year: number;
   runtime: string;
   maturity: string;
@@ -21,6 +27,12 @@ export interface Movie {
   director: string;
   cast: string[];
   synopsis: string;
+  hindiSynopsis?: string;
+  languages?: string[];
+  seasons?: SeasonSpec[];
+  contentType?: 'movie' | 'series';
+  defaultSeason?: number;
+  defaultEpisode?: number;
   embedUrl: string;
   thumbnailUrl: string;
   heroImageUrl?: string;
@@ -33,6 +45,7 @@ export const MOVIES: Movie[] = [
     id: 10,
     imdbId: 'tt22084616',
     title: 'Spider-Man: Brand New Day',
+    hindiTitle: 'स्पाइडर-मैन: ब्रांड न्यू डे',
     year: 2026,
     runtime: '2h 25m',
     maturity: 'PG-13',
@@ -44,6 +57,9 @@ export const MOVIES: Movie[] = [
     cast: ['Tom Holland', 'Zendaya', 'Mark Ruffalo', 'Jon Bernthal', 'Sadie Sink'],
     synopsis:
       'Starting fresh with the world unaware of his secret identity, Peter Parker navigates street-level threats across New York alongside unexpected allies when a formidable new danger emerges.',
+    hindiSynopsis:
+      'दुनिया से अपनी असली पहचान छिपाकर एक नई शुरुआत करते हुए, पीटर पार्कर न्यूयॉर्क में नए खतरों और अनपेक्षित साथियों के बीच शहर की रक्षा करता है।',
+    languages: ['English', 'Hindi'],
     embedUrl: 'https://bingeapi.st/embed/movie/tt22084616',
     thumbnailUrl: '/assets/aistudio/Screenshot_2026-12-01_121533_73a2381e.png',
     featured: true,
@@ -53,6 +69,7 @@ export const MOVIES: Movie[] = [
     id: 1,
     imdbId: 'tt27988879',
     title: 'Ramayana: Part 1',
+    hindiTitle: 'रामायण: भाग 1',
     year: 2026,
     runtime: '2h 48m',
     maturity: 'PG-13',
@@ -64,9 +81,52 @@ export const MOVIES: Movie[] = [
     cast: ['Ranbir Kapoor', 'Yash', 'Sai Pallavi'],
     synopsis:
       'Set across ancient kingdoms and sacred forests, an exiled prince sets out on an extraordinary odyssey of honor, devotion, and mythic warfare to confront an undefeated sovereign.',
+    hindiSynopsis:
+      'प्राचीन राज्यों और पवित्र वनों की पृष्ठभूमि में, एक वनवासी राजकुमार धर्म, भक्ति और महासंग्राम के मार्ग पर निकलकर एक अजेय सम्राट का सामना करता है।',
+    languages: ['Hindi', 'English'],
     embedUrl: 'https://bingeapi.st/embed/movie/tt27988879',
     thumbnailUrl: '/assets/aistudio/ramayana_510a1f66.png',
     heroImageUrl: '/src/assets/images/cinema_ramayana_epic_1795949219318.jpg',
+    featured: true,
+    shelves: ['trending', 'new', 'popular'],
+  },
+  {
+    id: 11,
+    imdbId: 'tt3107288',
+    title: 'The Flash',
+    contentType: 'series',
+    year: 2014,
+    runtime: '9 Seasons',
+    maturity: 'TV-PG',
+    rating: '8.4',
+    genre: 'Action · Sci-Fi · Superhero',
+    category: 'Action',
+    tags: ['Action', 'Sci-Fi', 'Drama'],
+    director: 'Greg Berlanti & Andrew Kreisberg',
+    cast: [
+      'Grant Gustin',
+      'Candice Patton',
+      'Danielle Panabaker',
+      'Carlos Valdes',
+      'Tom Cavanagh',
+    ],
+    synopsis:
+      'After being struck by lightning during a particle accelerator explosion, forensic scientist Barry Allen awakens from a coma with superhuman speed—protecting Central City across all 9 seasons.',
+    seasons: [
+      { season: 1, episodes: 23 },
+      { season: 2, episodes: 23 },
+      { season: 3, episodes: 23 },
+      { season: 4, episodes: 23 },
+      { season: 5, episodes: 22 },
+      { season: 6, episodes: 19 },
+      { season: 7, episodes: 18 },
+      { season: 8, episodes: 20 },
+      { season: 9, episodes: 13 },
+    ],
+    defaultSeason: 1,
+    defaultEpisode: 1,
+    embedUrl: 'https://bingeapi.st/embed/tv/tt3107288/1/1',
+    thumbnailUrl: '/src/assets/images/flash_s2_e1_1796115703725.jpg',
     featured: true,
     shelves: ['trending', 'new', 'popular'],
   },
@@ -95,6 +155,7 @@ export const MOVIES: Movie[] = [
     id: 3,
     imdbId: 'tt6203702',
     title: 'Baaghi 4',
+    hindiTitle: 'बागी 4',
     year: 2025,
     runtime: '2h 24m',
     maturity: 'R',
@@ -106,6 +167,9 @@ export const MOVIES: Movie[] = [
     cast: ['Tiger Shroff', 'Sanjay Dutt', 'Sonam Bajwa'],
     synopsis:
       'Haunted by a betrayal that shattered his past, a relentless combat specialist descends into a ruthless underworld syndicate where survival demands crossing every line.',
+    hindiSynopsis:
+      'अतीत के एक गहरे विश्वासघात से आहत, एक जाँबाज़ योद्धा खतरनाक अंडरवर्ल्ड सिंडिकेट से टकराता है जहाँ जीवित रहने के लिए हर हद पार करनी पड़ती है।',
+    languages: ['Hindi', 'English'],
     embedUrl: 'https://bingeapi.st/embed/movie/tt6203702',
     thumbnailUrl: '/assets/aistudio/Screenshot_2026-11-29_150058_4a6fbf32.png',
     heroImageUrl: '/src/assets/images/cinema_baaghi_action_1795949220298.jpg',
@@ -137,6 +201,7 @@ export const MOVIES: Movie[] = [
     id: 9,
     imdbId: 'tt23790696',
     title: 'The Raja Saab',
+    hindiTitle: 'द राजा साब',
     year: 2026,
     runtime: '2h 32m',
     maturity: 'PG-13',
@@ -148,6 +213,9 @@ export const MOVIES: Movie[] = [
     cast: ['Prabhas', 'Malavika Mohanan', 'Sanjay Dutt'],
     synopsis:
       'Seeking fortune in an inherited ancestral palace, a charming heir uncovers centuries-old supernatural secrets—and an eccentric spirit who refuses to vacate the throne.',
+    hindiSynopsis:
+      'एक पुश्तैनी महल में अपनी किस्मत आज़माने आया वारिस सदियों पुराने अलौकिक रहस्यों और सिंहासन न छोड़ने वाली एक अनोखी आत्मा से रूबरू होता है।',
+    languages: ['Hindi', 'English'],
     embedUrl: 'https://bingeapi.st/embed/movie/tt23790696',
     thumbnailUrl: '/assets/aistudio/Screenshot_2026-11-29_150619_dc9c5bfc.png',
     heroImageUrl: '/src/assets/images/cinema_raja_saab_1795949221479.jpg',
@@ -177,6 +245,7 @@ export const MOVIES: Movie[] = [
     id: 2,
     imdbId: 'tt39390582',
     title: 'Hanuman Ansh',
+    hindiTitle: 'हनुमान अंश',
     year: 2026,
     runtime: '2h 05m',
     maturity: 'PG',
@@ -188,6 +257,9 @@ export const MOVIES: Movie[] = [
     cast: ['Chandan Anand'],
     synopsis:
       'A spiritual biographical drama exploring faith, inner strength, and enduring legend as an ordinary life transforms through unwavering devotion.',
+    hindiSynopsis:
+      'आस्था, आंतरिक शक्ति और अटूट भक्ति पर आधारित एक आध्यात्मिक गाथा, जहाँ एक साधारण जीवन दिव्य समर्पण से असाधारण बन जाता है।',
+    languages: ['Hindi', 'English'],
     embedUrl: 'https://bingeapi.st/embed/movie/tt39390582',
     thumbnailUrl: '/assets/aistudio/Screenshot_2026-11-29_151624_6dd817a3.png',
     shelves: ['new', 'popular'],

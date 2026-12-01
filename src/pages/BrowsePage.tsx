@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Film, Search, X } from 'lucide-react';
 import { MovieCard } from '../components/MovieCard';
 import type { GenreCategory, Movie } from '../data/movies';
+import type { AppLanguage } from '../data/translations';
 
 type BrowseCategory = 'All' | GenreCategory;
 type SortOption = 'featured' | 'rating' | 'newest' | 'title';
@@ -25,6 +26,7 @@ interface BrowsePageProps {
   onToggleSave: (imdbId: string) => void;
   initialCategory?: BrowseCategory;
   initialQuery?: string;
+  language?: AppLanguage;
 }
 
 export function BrowsePage({
@@ -35,6 +37,7 @@ export function BrowsePage({
   onToggleSave,
   initialCategory = 'All',
   initialQuery = '',
+  language = 'en',
 }: BrowsePageProps) {
   const [selectedCategory, setSelectedCategory] = useState<BrowseCategory>(initialCategory);
   const [query, setQuery] = useState(initialQuery);
@@ -50,9 +53,12 @@ export function BrowsePage({
       if (!q) return true;
       return (
         movie.title.toLowerCase().includes(q) ||
+        (movie.hindiTitle && movie.hindiTitle.toLowerCase().includes(q)) ||
         movie.director.toLowerCase().includes(q) ||
         movie.genre.toLowerCase().includes(q) ||
         movie.imdbId.toLowerCase().includes(q) ||
+        (movie.languages &&
+          movie.languages.some((lang) => lang.toLowerCase().includes(q))) ||
         movie.cast.some((c) => c.toLowerCase().includes(q))
       );
     });
@@ -160,6 +166,7 @@ export function BrowsePage({
             <MovieCard
               key={`browse-${movie.imdbId}`}
               movie={movie}
+              language={language}
               onPlay={onPlay}
               onDetails={onDetails}
               isSaved={watchlistIds.includes(movie.imdbId)}

@@ -26,8 +26,12 @@ export function HeroBanner({
   onToggleSave,
   onPauseAutoplay,
   t,
-}: HeroBannerProps) {
+  language,
+}: HeroBannerProps & { language?: 'en' | 'hi' | 'es' | 'ja' }) {
   const currentIndex = featuredList.findIndex((item) => item.imdbId === movie.imdbId);
+  const displayTitle = language === 'hi' && movie.hindiTitle ? movie.hindiTitle : movie.title;
+  const displaySynopsis =
+    language === 'hi' && movie.hindiSynopsis ? movie.hindiSynopsis : movie.synopsis;
 
   const goPrev = () => {
     const prevIdx = (currentIndex - 1 + featuredList.length) % featuredList.length;
@@ -113,7 +117,7 @@ export function HeroBanner({
             </div>
 
             <h1 className="font-display text-4xl font-extrabold uppercase tracking-tight text-white [text-wrap:balance] sm:text-6xl lg:text-7xl">
-              {movie.title}
+              {displayTitle}
             </h1>
 
             <p className="mt-2.5 text-base font-semibold tracking-tight text-zinc-100 md:text-lg">
@@ -121,7 +125,7 @@ export function HeroBanner({
             </p>
 
             <p className="mt-2.5 max-w-lg text-sm leading-relaxed text-zinc-300/95">
-              {movie.synopsis}
+              {displaySynopsis}
             </p>
 
             {/* Authentic Netflix-grade Hero Actions */}

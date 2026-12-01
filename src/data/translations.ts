@@ -30,12 +30,14 @@ export interface TranslationStrings {
   };
   hero: {
     featuredTag: string;
+    featuredSeriesTag: string;
     tagline: string;
     play: string;
     moreInfo: string;
   };
   sections: {
     trending: string;
+    series: string;
     newReleases: string;
     continueWatching: string;
     top10: string;
@@ -63,18 +65,20 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationStrings> = {
     },
     hero: {
       featuredTag: 'VoriFlix Featured',
+      featuredSeriesTag: 'VoriFlix Series',
       tagline: 'Fresh Entertainment. Anytime.',
       play: 'Play',
       moreInfo: 'More Info',
     },
     sections: {
       trending: 'Trending Now',
+      series: 'TV Series',
       newReleases: 'New Releases',
       continueWatching: 'Continue Watching',
       top10: 'Top 10 on VoriFlix Today',
       popular: 'Popular on VoriFlix',
-      allMovies: 'Browse Movies',
-      allMoviesSubtitle: 'Filter by genre, search by cast or director, and stream instantly.',
+      allMovies: 'Browse Catalog',
+      allMoviesSubtitle: 'Filter by format or genre, search by cast or director, and stream instantly.',
     },
   },
   hi: {
@@ -94,12 +98,14 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationStrings> = {
     },
     hero: {
       featuredTag: 'वोरिफ्लिक्स विशेष',
+      featuredSeriesTag: 'वोरिफ्लिक्स सीरीज़',
       tagline: 'ताज़ा मनोरंजन। कभी भी।',
       play: 'चलाएं',
       moreInfo: 'अधिक जानकारी',
     },
     sections: {
       trending: 'अभी ट्रेंडिंग',
+      series: 'टीवी सीरीज़',
       newReleases: 'नई रिलीज़',
       continueWatching: 'देखना जारी रखें',
       top10: 'आज वोरिफ्लिक्स पर टॉप 10',
@@ -125,17 +131,19 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationStrings> = {
     },
     hero: {
       featuredTag: 'Destacado en VoriFlix',
+      featuredSeriesTag: 'Serie de VoriFlix',
       tagline: 'Entretenimiento fresco. En cualquier momento.',
       play: 'Reproducir',
       moreInfo: 'Más info',
     },
     sections: {
       trending: 'Tendencias ahora',
+      series: 'Series de TV',
       newReleases: 'Estrenos',
       continueWatching: 'Seguir viendo',
       top10: 'Top 10 en VoriFlix hoy',
       popular: 'Populares en VoriFlix',
-      allMovies: 'Explorar películas',
+      allMovies: 'Explorar catálogo',
       allMoviesSubtitle: 'Filtra por género o busca por título, director o reparto.',
     },
   },
@@ -156,17 +164,19 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationStrings> = {
     },
     hero: {
       featuredTag: 'VoriFlix 注目作品',
+      featuredSeriesTag: 'VoriFlix シリーズ',
       tagline: 'いつでも新鮮なエンターテインメントを。',
       play: '再生',
       moreInfo: '詳細情報',
     },
     sections: {
       trending: '今すぐチェック',
+      series: 'TVシリーズ',
       newReleases: '新着作品',
       continueWatching: '視聴中の作品',
       top10: '今日のVoriFlix TOP 10',
       popular: 'VoriFlixで人気',
-      allMovies: '映画を探す',
+      allMovies: 'カタログを探す',
       allMoviesSubtitle: 'ジャンルやキーワードで映画を絞り込んで再生できます。',
     },
   },

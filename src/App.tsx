@@ -28,6 +28,7 @@ interface MovieRowProps {
   onToggleSave: (imdbId: string) => void;
   numbered?: boolean;
   recentIds?: string[];
+  language?: AppLanguage;
 }
 
 function MovieRow({
@@ -40,6 +41,7 @@ function MovieRow({
   onToggleSave,
   numbered = false,
   recentIds = [],
+  language = 'en',
 }: MovieRowProps) {
   const rowRef = useRef<HTMLDivElement>(null);
 
@@ -88,6 +90,7 @@ function MovieRow({
                 key={`${title}-${movie.imdbId}`}
                 movie={movie}
                 compact
+                language={language}
                 rank={numbered ? idx + 1 : undefined}
                 progressPercent={progressPercent}
                 isWatched={Boolean(entry?.watched)}
@@ -174,6 +177,9 @@ function VeflixAppContent() {
   const [searchQuery, setSearchQuery] = useState(() => initialUrlParams.get('q') ?? '');
   const [scrolled, setScrolled] = useState(false);
   const [playingMovie, setPlayingMovie] = useState<Movie | null>(null);
+  const [playingEpisode, setPlayingEpisode] = useState<
+    { season?: number; episode?: number } | undefined
+  >(undefined);
 
   const [language, setLanguage] = useState<AppLanguage>(() => {
     try {
@@ -303,7 +309,12 @@ function VeflixAppContent() {
     navigateTo('details');
   };
 
-  const handlePlayMovie = (movie: Movie) => {
+  const handlePlayMovie = (movie: Movie, season?: number, episode?: number) => {
+    setPlayingEpisode(
+      typeof season === 'number' || typeof episode === 'number'
+        ? { season, episode }
+        : undefined
+    );
     setPlayingMovie(movie);
     void recordWatchActivity(movie.imdbId);
   };
@@ -389,6 +400,7 @@ function VeflixAppContent() {
               onToggleSave={handleToggleSave}
               onPauseAutoplay={setHeroAutoplayPaused}
               t={t}
+              language={language}
             />
 
             <div className="relative z-20 mx-auto -mt-14 max-w-[1440px] space-y-10 px-6 pb-20 md:px-12">
@@ -396,6 +408,7 @@ function VeflixAppContent() {
                 id="trending-row"
                 title={t.sections.trending}
                 movies={trendingMovies}
+                language={language}
                 onPlay={handlePlayMovie}
                 onDetails={handleOpenDetails}
                 watchlist={watchlist}
@@ -407,6 +420,7 @@ function VeflixAppContent() {
                 title={t.sections.top10}
                 movies={MOVIES}
                 numbered
+                language={language}
                 onPlay={handlePlayMovie}
                 onDetails={handleOpenDetails}
                 watchlist={watchlist}
@@ -418,6 +432,7 @@ function VeflixAppContent() {
                 title={t.sections.continueWatching}
                 movies={continueWatchingMovies}
                 recentIds={recentIds}
+                language={language}
                 onPlay={handlePlayMovie}
                 onDetails={handleOpenDetails}
                 watchlist={watchlist}
@@ -428,6 +443,7 @@ function VeflixAppContent() {
                 id="new-releases-row"
                 title={t.sections.newReleases}
                 movies={newReleaseMovies}
+                language={language}
                 onPlay={handlePlayMovie}
                 onDetails={handleOpenDetails}
                 watchlist={watchlist}
@@ -438,6 +454,7 @@ function VeflixAppContent() {
                 id="action-row"
                 title="Action & Thrillers"
                 movies={actionMovies}
+                language={language}
                 onPlay={handlePlayMovie}
                 onDetails={handleOpenDetails}
                 watchlist={watchlist}
@@ -448,6 +465,7 @@ function VeflixAppContent() {
                 id="drama-row"
                 title="Epics & Drama"
                 movies={dramaMovies}
+                language={language}
                 onPlay={handlePlayMovie}
                 onDetails={handleOpenDetails}
                 watchlist={watchlist}
@@ -458,6 +476,7 @@ function VeflixAppContent() {
                 id="comedy-row"
                 title="Comedy & Satire"
                 movies={comedyMovies}
+                language={language}
                 onPlay={handlePlayMovie}
                 onDetails={handleOpenDetails}
                 watchlist={watchlist}
@@ -468,6 +487,7 @@ function VeflixAppContent() {
                 id="horror-row"
                 title="Horror & Supernatural"
                 movies={horrorMovies}
+                language={language}
                 onPlay={handlePlayMovie}
                 onDetails={handleOpenDetails}
                 watchlist={watchlist}
@@ -482,6 +502,7 @@ function VeflixAppContent() {
             key={browseCategory}
             movies={MOVIES}
             watchlistIds={watchlistIds}
+            language={language}
             onPlay={handlePlayMovie}
             onDetails={handleOpenDetails}
             onToggleSave={handleToggleSave}
@@ -508,6 +529,7 @@ function VeflixAppContent() {
           <MovieDetailsPage
             movie={selectedDetailMovie}
             allMovies={MOVIES}
+            language={language}
             isSaved={watchlistIds.includes(selectedDetailMovie.imdbId)}
             isWatched={Boolean(watchlist[selectedDetailMovie.imdbId]?.watched)}
             watchlistIds={watchlistIds}
@@ -662,8 +684,13 @@ function VeflixAppContent() {
             key={`player-${playingMovie.imdbId}`}
             movie={playingMovie}
             allMovies={MOVIES}
-            onSwitchMovie={handlePlayMovie}
-            onClose={() => setPlayingMovie(null)}
+            initialSeason={playingEpisode?.season}
+            initialEpisode={playingEpisode?.episode}
+            onSwitchMovie={(nextMovie) => handlePlayMovie(nextMovie)}
+            onClose={() => {
+              setPlayingMovie(null);
+              setPlayingEpisode(undefined);
+            }}
             isSaved={watchlistIds.includes(playingMovie.imdbId)}
             onToggleSave={handleToggleSave}
           />

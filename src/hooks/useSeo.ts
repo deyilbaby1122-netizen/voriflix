@@ -75,19 +75,41 @@ export function useSeo({
     let jsonLdPayload: Record<string, unknown>;
 
     if (activePage === 'details') {
-      ogType = 'video.movie';
+      const isSeries = Boolean(selectedMovie.seasons && selectedMovie.seasons.length > 0);
+      ogType = isSeries ? 'video.tv_show' : 'video.movie';
       pageTitle = `${selectedMovie.title} (${selectedMovie.year}) — Watch on VoriFlix`;
       description = clampMetaDescription(
         `Stream ${selectedMovie.title} (${selectedMovie.year}) on VoriFlix. ${selectedMovie.synopsis}`
       );
-      keywords = `${selectedMovie.title}, watch ${selectedMovie.title} online, ${selectedMovie.tags.join(', ')}, ${selectedMovie.director}, VoriFlix`;
+      keywords = `${selectedMovie.title}, ${selectedMovie.hindiTitle ? `${selectedMovie.hindiTitle}, ` : ''}watch ${selectedMovie.title} online, ${selectedMovie.tags.join(', ')}, ${selectedMovie.director}, Hindi, English, VoriFlix`;
       ogImage = `${origin}${selectedMovie.thumbnailUrl}`;
       canonicalUrl = `${baseUrl}?movie=${selectedMovie.imdbId}`;
 
-      jsonLdPayload = {
-        '@context': 'https://schema.org',
-        '@graph': [
-          {
+      const itemSchema = isSeries
+        ? {
+            '@type': 'TVSeries',
+            name: selectedMovie.title,
+            sameAs: `https://www.imdb.com/title/${selectedMovie.imdbId}/`,
+            description: selectedMovie.synopsis,
+            image: ogImage,
+            url: canonicalUrl,
+            startDate: String(selectedMovie.year),
+            numberOfSeasons: selectedMovie.seasons?.length ?? 9,
+            numberOfEpisodes:
+              selectedMovie.seasons?.reduce((sum, s) => sum + s.episodes, 0) ?? 184,
+            contentRating: selectedMovie.maturity,
+            inLanguage: selectedMovie.languages ?? ['Hindi', 'English'],
+            genre: selectedMovie.tags,
+            creator: {
+              '@type': 'Person',
+              name: selectedMovie.director,
+            },
+            actor: selectedMovie.cast.map((actorName) => ({
+              '@type': 'Person',
+              name: actorName,
+            })),
+          }
+        : {
             '@type': 'Movie',
             name: selectedMovie.title,
             description: selectedMovie.synopsis,
@@ -97,6 +119,7 @@ export function useSeo({
             datePublished: String(selectedMovie.year),
             duration: toIsoDuration(selectedMovie.runtime),
             contentRating: selectedMovie.maturity,
+            inLanguage: selectedMovie.languages ?? ['English'],
             genre: selectedMovie.tags,
             director: {
               '@type': 'Person',
@@ -113,7 +136,12 @@ export function useSeo({
               worstRating: '1',
               ratingCount: 1200,
             },
-          },
+          };
+
+      jsonLdPayload = {
+        '@context': 'https://schema.org',
+        '@graph': [
+          itemSchema,
           {
             '@type': 'BreadcrumbList',
             itemListElement: [

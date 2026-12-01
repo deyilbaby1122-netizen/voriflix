@@ -1,5 +1,6 @@
 import { Check, ChevronDown, Play, Plus, Star } from 'lucide-react';
 import type { Movie } from '../data/movies';
+import type { AppLanguage } from '../data/translations';
 import { MovieArtwork } from './MovieArtwork';
 
 interface MovieCardProps {
@@ -12,6 +13,7 @@ interface MovieCardProps {
   rank?: number;
   progressPercent?: number;
   isWatched?: boolean;
+  language?: AppLanguage;
 }
 
 export function MovieCard({
@@ -24,7 +26,9 @@ export function MovieCard({
   rank,
   progressPercent,
   isWatched = false,
+  language = 'en',
 }: MovieCardProps) {
+  const displayTitle = language === 'hi' && movie.hindiTitle ? movie.hindiTitle : movie.title;
   return (
     <article
       className={`group relative flex flex-col transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:z-30 ${
@@ -113,7 +117,7 @@ export function MovieCard({
           onClick={() => onDetails(movie)}
           className="block w-full cursor-pointer truncate text-left font-display text-sm font-bold tracking-tight text-zinc-100 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-white"
         >
-          {movie.title}
+          {displayTitle}
         </button>
         <div className="mt-0.5 flex items-center gap-1.5 text-xs text-zinc-400">
           <span className="inline-flex items-center gap-1 font-semibold text-amber-400 tabular-nums shrink-0">

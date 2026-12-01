@@ -1,15 +1,18 @@
+import { useEffect, useState } from 'react';
 import { ArrowLeft, Check, CheckCircle2, Play, Plus, Star } from 'lucide-react';
 import { MovieArtwork } from '../components/MovieArtwork';
 import { MovieCard } from '../components/MovieCard';
 import type { Movie } from '../data/movies';
+import type { AppLanguage } from '../data/translations';
 
 interface MovieDetailsPageProps {
   movie: Movie;
   allMovies: Movie[];
+  language: AppLanguage;
   isSaved: boolean;
   isWatched: boolean;
   watchlistIds: string[];
-  onPlay: (movie: Movie) => void;
+  onPlay: (movie: Movie, season?: number, episode?: number) => void;
   onSelectMovie: (movie: Movie) => void;
   onToggleSave: (imdbId: string) => void;
   onToggleWatched: (imdbId: string) => void;
@@ -19,6 +22,7 @@ interface MovieDetailsPageProps {
 export function MovieDetailsPage({
   movie,
   allMovies,
+  language,
   isSaved,
   isWatched,
   watchlistIds,
@@ -28,6 +32,18 @@ export function MovieDetailsPage({
   onToggleWatched,
   onBack,
 }: MovieDetailsPageProps) {
+  const displayTitle = movie.title;
+  const displaySynopsis = movie.synopsis;
+
+  const [selectedSeason, setSelectedSeason] = useState<number>(movie.defaultSeason ?? 1);
+
+  useEffect(() => {
+    setSelectedSeason(movie.defaultSeason ?? 1);
+  }, [movie.imdbId, movie.defaultSeason]);
+
+  const currentSeasonSpec =
+    movie.seasons?.find((s) => s.season === selectedSeason) ?? movie.seasons?.[0];
+
   const related = allMovies
     .filter((item) => item.imdbId !== movie.imdbId)
     .sort((a, b) => {
@@ -86,11 +102,11 @@ export function MovieDetailsPage({
             </div>
 
             <h1 className="font-display text-4xl font-extrabold tracking-tight text-white [text-wrap:balance] sm:text-5xl lg:text-6xl">
-              {movie.title}
+              {displayTitle}
             </h1>
 
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-zinc-200 md:text-base">
-              {movie.synopsis}
+              {displaySynopsis}
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -100,7 +116,7 @@ export function MovieDetailsPage({
                 className="inline-flex min-h-11 cursor-pointer items-center gap-2.5 rounded-md bg-[#E50914] px-7 py-2.5 text-sm font-semibold text-white whitespace-nowrap shrink-0 shadow-lg transition-colors hover:bg-[#F40612]"
               >
                 <Play className="h-4 w-4 fill-current" />
-                <span>Play Now</span>
+                <span>{movie.seasons ? 'Play S1 E1' : 'Play Now'}</span>
               </button>
 
               <button
@@ -147,10 +163,16 @@ export function MovieDetailsPage({
               <dt className="text-xs font-medium text-zinc-500">Starring</dt>
               <dd className="mt-1 text-sm text-zinc-200">{movie.cast.join(' · ')}</dd>
             </div>
-            <div className="sm:col-span-2">
+            <div>
               <dt className="text-xs font-medium text-zinc-500">Genres</dt>
               <dd className="mt-1 text-sm text-zinc-200">{movie.tags.join(' · ')}</dd>
             </div>
+            {movie.languages && movie.languages.length > 0 && (
+              <div>
+                <dt className="text-xs font-medium text-zinc-500">Languages</dt>
+                <dd className="mt-1 text-sm text-zinc-200">{movie.languages.join(' · ')}</dd>
+              </div>
+            )}
           </dl>
 
           <div className="overflow-hidden rounded-xl border border-white/10 bg-[#141417]">
@@ -175,6 +197,68 @@ export function MovieDetailsPage({
           </div>
         </div>
 
+        {/* All Seasons & Episodes Browser for Series */}
+        {movie.seasons && movie.seasons.length > 0 && currentSeasonSpec && (
+          <section
+            aria-label="All Seasons and Episodes"
+            className="mt-12 border-t border-white/10 pt-10"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <h2 className="font-display text-xl font-bold tracking-tight text-white">
+                  All Seasons &amp; Episodes
+                </h2>
+                <p className="mt-1 text-xs text-zinc-400">
+                  {movie.seasons.length} Seasons · Select any episode to stream
+                </p>
+              </div>
+
+              <div role="tablist" aria-label="Seasons" className="flex flex-wrap gap-2">
+                {movie.seasons.map((s) => {
+                  const active = s.season === selectedSeason;
+                  return (
+                    <button
+                      key={s.season}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setSelectedSeason(s.season)}
+                      className={`cursor-pointer rounded-md px-3.5 py-2 text-xs font-semibold transition-colors ${
+                        active
+                          ? 'bg-[#E50914] text-white'
+                          : 'border border-white/15 bg-[#121216] text-zinc-300 hover:border-white/35 hover:text-white'
+                      }`}
+                    >
+                      Season {s.season}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8">
+              {Array.from({ length: currentSeasonSpec.episodes }, (_, i) => i + 1).map((ep) => (
+                <button
+                  key={ep}
+                  type="button"
+                  onClick={() => onPlay(movie, selectedSeason, ep)}
+                  className="group flex cursor-pointer items-center justify-between rounded-lg border border-white/10 bg-[#141417] px-3.5 py-3 text-left transition-colors hover:border-[#E50914] hover:bg-[#E50914]/15"
+                >
+                  <div>
+                    <span className="block text-xs font-bold text-white tabular-nums">
+                      Episode {ep}
+                    </span>
+                    <span className="mt-0.5 block text-[11px] text-zinc-400">
+                      S{selectedSeason} · E{ep}
+                    </span>
+                  </div>
+                  <Play className="h-3.5 w-3.5 text-zinc-400 transition-colors group-hover:text-white group-hover:fill-current" />
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* More Like This */}
         <section aria-label="More like this" className="mt-14 border-t border-white/10 pt-10">
           <h2 className="mb-6 font-display text-xl font-bold tracking-tight text-white">
@@ -185,6 +269,7 @@ export function MovieDetailsPage({
               <MovieCard
                 key={`related-${item.imdbId}`}
                 movie={item}
+                language={language}
                 onPlay={onPlay}
                 onDetails={onSelectMovie}
                 isSaved={watchlistIds.includes(item.imdbId)}

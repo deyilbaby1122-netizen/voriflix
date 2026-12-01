@@ -87,9 +87,12 @@ export function Navbar({
     ? movies.filter(
         (movie) =>
           movie.title.toLowerCase().includes(normalizedQuery) ||
+          (movie.hindiTitle && movie.hindiTitle.toLowerCase().includes(normalizedQuery)) ||
           movie.director.toLowerCase().includes(normalizedQuery) ||
           movie.genre.toLowerCase().includes(normalizedQuery) ||
           movie.imdbId.toLowerCase().includes(normalizedQuery) ||
+          (movie.languages &&
+            movie.languages.some((lang) => lang.toLowerCase().includes(normalizedQuery))) ||
           movie.cast.some((actor) => actor.toLowerCase().includes(normalizedQuery))
       )
     : movies.slice(0, 5);
@@ -207,7 +210,10 @@ export function Navbar({
               className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-md border border-white/15 bg-white/8 px-2.5 text-xs font-medium text-zinc-200 whitespace-nowrap shrink-0 backdrop-blur-md transition-colors duration-150 hover:border-white/35 hover:bg-white/15 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <Globe className="h-3.5 w-3.5 text-zinc-300" aria-hidden="true" />
-              <span>{currentLang.shortLabel}</span>
+              <span className="sm:hidden">{currentLang.shortLabel}</span>
+              <span className="hidden sm:inline">
+                {currentLang.code === 'hi' ? 'हिन्दी' : currentLang.label}
+              </span>
               <ChevronDown
                 className={`h-3 w-3 text-zinc-400 transition-transform duration-150 ${
                   langOpen ? 'rotate-180' : ''
