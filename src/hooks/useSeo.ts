@@ -22,6 +22,16 @@ function toIsoDuration(runtime: string): string {
   return `PT${hours > 0 ? `${hours}H` : ''}${mins > 0 ? `${mins}M` : ''}`;
 }
 
+function getSameAsUrl(movie: Movie): string | undefined {
+  if (movie.embedSeriesId) {
+    return `https://www.themoviedb.org/tv/${movie.embedSeriesId}`;
+  }
+  if (movie.imdbId.startsWith('tt')) {
+    return `https://www.imdb.com/title/${movie.imdbId}/`;
+  }
+  return undefined;
+}
+
 function clampMetaDescription(text: string): string {
   const clean = text.replace(/\s+/g, ' ').trim();
   if (clean.length <= 160) return clean;
@@ -85,18 +95,19 @@ export function useSeo({
       ogImage = `${origin}${selectedMovie.thumbnailUrl}`;
       canonicalUrl = `${baseUrl}?movie=${selectedMovie.imdbId}`;
 
+      const sameAsUrl = getSameAsUrl(selectedMovie);
       const itemSchema = isSeries
         ? {
             '@type': 'TVSeries',
             name: selectedMovie.title,
-            sameAs: `https://www.imdb.com/title/${selectedMovie.imdbId}/`,
+            ...(sameAsUrl ? { sameAs: sameAsUrl } : {}),
             description: selectedMovie.synopsis,
             image: ogImage,
             url: canonicalUrl,
             startDate: String(selectedMovie.year),
-            numberOfSeasons: selectedMovie.seasons?.length ?? 9,
+            numberOfSeasons: selectedMovie.seasons?.length ?? 1,
             numberOfEpisodes:
-              selectedMovie.seasons?.reduce((sum, s) => sum + s.episodes, 0) ?? 184,
+              selectedMovie.seasons?.reduce((sum, s) => sum + s.episodes, 0) ?? 6,
             contentRating: selectedMovie.maturity,
             inLanguage: selectedMovie.languages ?? ['Hindi', 'English'],
             genre: selectedMovie.tags,
@@ -115,7 +126,7 @@ export function useSeo({
             description: selectedMovie.synopsis,
             image: ogImage,
             url: canonicalUrl,
-            sameAs: `https://www.imdb.com/title/${selectedMovie.imdbId}/`,
+            ...(sameAsUrl ? { sameAs: sameAsUrl } : {}),
             datePublished: String(selectedMovie.year),
             duration: toIsoDuration(selectedMovie.runtime),
             contentRating: selectedMovie.maturity,
@@ -247,23 +258,29 @@ export function useSeo({
         '@context': 'https://schema.org',
         '@type': 'ItemList',
         name: 'VoriFlix Trending Movies & Cinema Catalog',
-        itemListElement: movies.map((movie, idx) => ({
-          '@type': 'ListItem',
-          position: idx + 1,
-          url: `${baseUrl}?movie=${movie.imdbId}`,
-          item: {
-            '@type': 'Movie',
-            name: movie.title,
-            datePublished: String(movie.year),
-            image: `${origin}${movie.thumbnailUrl}`,
-            genre: movie.tags,
-            director: {
-              '@type': 'Person',
-              name: movie.director,
+        itemListElement: movies.map((movie, idx) => {
+          const sameAsUrl = getSameAsUrl(movie);
+          const isSeries = Boolean(movie.seasons && movie.seasons.length > 0);
+          return {
+            '@type': 'ListItem',
+            position: idx + 1,
+            url: `${baseUrl}?movie=${movie.imdbId}`,
+            item: {
+              '@type': isSeries ? 'TVSeries' : 'Movie',
+              name: movie.title,
+              ...(isSeries
+                ? { startDate: String(movie.year) }
+                : { datePublished: String(movie.year) }),
+              image: `${origin}${movie.thumbnailUrl}`,
+              genre: movie.tags,
+              [isSeries ? 'creator' : 'director']: {
+                '@type': 'Person',
+                name: movie.director,
+              },
+              ...(sameAsUrl ? { sameAs: sameAsUrl } : {}),
             },
-            sameAs: `https://www.imdb.com/title/${movie.imdbId}/`,
-          },
-        })),
+          };
+        }),
       };
     }
 

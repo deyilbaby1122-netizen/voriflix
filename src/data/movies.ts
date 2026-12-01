@@ -15,6 +15,7 @@ export interface SeasonSpec {
 export interface Movie {
   id: number;
   imdbId: string;
+  embedSeriesId?: string;
   title: string;
   hindiTitle?: string;
   year: number;
@@ -41,6 +42,42 @@ export interface Movie {
 }
 
 export const MOVIES: Movie[] = [
+  {
+    id: 13,
+    imdbId: 'tt9288030',
+    title: 'Reacher',
+    contentType: 'series',
+    year: 2022,
+    runtime: '4 Seasons · 32 Eps',
+    maturity: 'TV-MA',
+    rating: '8.0',
+    genre: 'Action · Crime · Thriller',
+    category: 'Action',
+    tags: ['Action', 'Drama'],
+    director: 'Nick Santora',
+    cast: [
+      'Alan Ritchson',
+      'Maria Sten',
+      'Malcolm Goodwin',
+      'Willa Fitzgerald',
+      'Serinda Swan',
+    ],
+    synopsis:
+      'When retired U.S. Army Military Police investigator Jack Reacher drifts into quiet towns across America, he is pulled into deadly conspiracies involving crooked cops, ruthless syndicates, and secrets from his own past.',
+    languages: ['English'],
+    seasons: [
+      { season: 1, episodes: 8 },
+      { season: 2, episodes: 8 },
+      { season: 3, episodes: 8 },
+      { season: 4, episodes: 8 },
+    ],
+    defaultSeason: 1,
+    defaultEpisode: 1,
+    embedUrl: 'https://bingeapi.st/embed/tv/tt9288030/1/1',
+    thumbnailUrl: '/assets/aistudio/Screenshot_2026-12-01_143747_2f09335e.png',
+    featured: true,
+    shelves: ['trending', 'new', 'popular'],
+  },
   {
     id: 10,
     imdbId: 'tt22084616',

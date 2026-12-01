@@ -55,8 +55,9 @@ export function TheaterPlayerModal({
     if (!isSeries) {
       return movie.embedUrl;
     }
-    return `https://bingeapi.st/embed/tv/${movie.imdbId}/${season}/${episode}`;
-  }, [isSeries, movie.embedUrl, movie.imdbId, season, episode]);
+    const seriesKey = movie.embedSeriesId ?? movie.imdbId;
+    return `https://bingeapi.st/embed/tv/${seriesKey}/${season}/${episode}`;
+  }, [isSeries, movie.embedUrl, movie.embedSeriesId, movie.imdbId, season, episode]);
 
   const displayTitle = movie.title;
   const displaySynopsis = movie.synopsis;
@@ -231,10 +232,11 @@ export function TheaterPlayerModal({
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3.5">
                 <div>
                   <h3 className="font-display text-sm font-bold tracking-tight text-white">
-                    Seasons &amp; Episodes ({movie.seasons.length} Seasons)
+                    Seasons &amp; Episodes ({movie.seasons.length}{' '}
+                    {movie.seasons.length === 1 ? 'Season' : 'Seasons'})
                   </h3>
                   <p className="mt-0.5 text-xs text-zinc-400">
-                    Select any season and episode below. Audio language depends on tracks available inside the player&apos;s server/audio menu.
+                    Select any {movie.seasons.length === 1 ? 'episode' : 'season and episode'} below.
                   </p>
                 </div>
 

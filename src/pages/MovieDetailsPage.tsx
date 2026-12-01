@@ -209,7 +209,7 @@ export function MovieDetailsPage({
                   All Seasons &amp; Episodes
                 </h2>
                 <p className="mt-1 text-xs text-zinc-400">
-                  {movie.seasons.length} Seasons · Select any episode to stream
+                  {movie.seasons.length} {movie.seasons.length === 1 ? 'Season' : 'Seasons'} · Select any episode to stream
                 </p>
               </div>
 
