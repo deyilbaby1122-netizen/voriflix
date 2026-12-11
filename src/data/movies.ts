@@ -43,6 +43,40 @@ export interface Movie {
 
 export const MOVIES: Movie[] = [
   {
+    id: 16,
+    imdbId: 'tt33764258',
+    title: 'The Odyssey',
+    hindiTitle: 'द ओडिसी',
+    year: 2026,
+    runtime: '2h 53m',
+    maturity: 'R',
+    rating: '8.9',
+    genre: 'Action · Adventure · Drama',
+    category: 'Action',
+    tags: ['Action', 'Drama', 'Fantasy'],
+    director: 'Christopher Nolan',
+    cast: [
+      'Matt Damon',
+      'Tom Holland',
+      'Anne Hathaway',
+      'Robert Pattinson',
+      'Zendaya',
+      'Charlize Theron',
+      'Lupita Nyong\'o',
+      'Jon Bernthal',
+    ],
+    synopsis:
+      'Following the fall of Troy, Odysseus, King of Ithaca, embarks on a perilous decade-long voyage across unforgiving seas, confronting mythic monsters, vengeful gods, and the trials of fate to return home.',
+    hindiSynopsis:
+      'ट्रॉय के पतन के बाद, इथाका के राजा ओडीसियस घर लौटने के लिए विशाल समुद्रों, पौराणिक राक्षसों और देवताओं की परीक्षाओं से भरी दस साल की खतरनाक यात्रा पर निकलते हैं।',
+    languages: ['English', 'Hindi'],
+    embedUrl: 'https://bingeapi.st/embed/movie/tt33764258',
+    thumbnailUrl: '/src/assets/images/the_odyssey_epic_1797009985447.jpg',
+    heroImageUrl: '/src/assets/images/the_odyssey_epic_1797009985447.jpg',
+    featured: true,
+    shelves: ['trending', 'new', 'popular'],
+  },
+  {
     id: 13,
     imdbId: 'tt9288030',
     title: 'Reacher',
