@@ -43,6 +43,39 @@ export interface Movie {
 
 export const MOVIES: Movie[] = [
   {
+    id: 17,
+    imdbId: 'tt27369017',
+    title: 'Hope',
+    hindiTitle: 'होप (हिन्दी डब)',
+    year: 2026,
+    runtime: '2h 36m',
+    maturity: 'R',
+    rating: '7.8',
+    genre: 'Sci-Fi · Thriller · Hindi Dubbed',
+    category: 'Sci-Fi',
+    tags: ['Sci-Fi', 'Horror', 'Action', 'Drama'],
+    director: 'Na Hong-jin',
+    cast: [
+      'Hwang Jung-min',
+      'Zo In-sung',
+      'Jung Ho-yeon',
+      'Michael Fassbender',
+      'Alicia Vikander',
+      'Taylor Russell',
+      'Cameron Britton',
+    ],
+    synopsis:
+      'Now streaming in Hindi Dubbed. After a mysterious extraterrestrial discovery rattles the remote coastal town of Hope Harbor near the DMZ, police chief Bum-seok and his community face an escalating fight for survival against an unearthly predator.',
+    hindiSynopsis:
+      'अब हिन्दी डब में उपलब्ध। डीएमजेड के पास स्थित सुदूर तटीय कस्बे होप हार्बर में एक रहस्यमयी परग्रही खोज के बाद, पुलिस प्रमुख बूम-सोक और पूरा कस्बा एक भयानक प्राणी के खिलाफ अस्तित्व की जंग लड़ता है।',
+    languages: ['Hindi (Dubbed)', 'Korean', 'English'],
+    embedUrl: 'https://bingeapi.st/embed/movie/tt27369017',
+    thumbnailUrl: '/src/assets/images/hope_harbor_thriller_1797010926589.jpg',
+    heroImageUrl: '/src/assets/images/hope_harbor_thriller_1797010926589.jpg',
+    featured: true,
+    shelves: ['trending', 'new', 'popular'],
+  },
+  {
     id: 16,
     imdbId: 'tt33764258',
     title: 'The Odyssey',
