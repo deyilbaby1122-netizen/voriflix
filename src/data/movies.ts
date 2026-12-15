@@ -43,6 +43,38 @@ export interface Movie {
 
 export const MOVIES: Movie[] = [
   {
+    id: 18,
+    imdbId: 'tt28756872',
+    title: 'All the Love Our Hearts Carry',
+    contentType: 'series',
+    year: 2026,
+    runtime: '1 Season · 7 Eps',
+    maturity: 'TV-14',
+    rating: '7.9',
+    genre: 'Drama · Romance',
+    category: 'Drama',
+    tags: ['Drama'],
+    director: 'Momina Duraid',
+    cast: [
+      'Fawad Khan',
+      'Mahira Khan',
+      'Sanam Saeed',
+      'Hamza Ali Abbasi',
+      'Ahad Raza Mir',
+    ],
+    synopsis:
+      'Adapted from Farhat Ishtiaq’s acclaimed novel, this multi-generational drama follows Sikandar, Liza, and Zain across Pakistan and Europe as unhealed wounds, love, and destiny intertwine.',
+    languages: ['Urdu'],
+    seasons: [{ season: 1, episodes: 7 }],
+    defaultSeason: 1,
+    defaultEpisode: 1,
+    embedUrl: 'https://bingeapi.st/embed/tv/tt28756872/1/1',
+    thumbnailUrl: '/assets/aistudio/Screenshot_2026-12-15_115018_10a66e2b.png',
+    heroImageUrl: '/src/assets/images/urdu_romance_drama_1797319034348.jpg',
+    featured: true,
+    shelves: ['trending', 'new', 'popular'],
+  },
+  {
     id: 17,
     imdbId: 'tt27369017',
     title: 'Hope',

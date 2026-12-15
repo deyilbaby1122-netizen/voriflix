@@ -1,7 +1,7 @@
 import { Check, ChevronLeft, ChevronRight, Info, Play, Plus } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import type { Movie } from '../data/movies';
-import type { TranslationStrings } from '../data/translations';
+import type { AppLanguage, TranslationStrings } from '../data/translations';
 import { MovieArtwork } from './MovieArtwork';
 
 interface HeroBannerProps {
@@ -27,7 +27,7 @@ export function HeroBanner({
   onPauseAutoplay,
   t,
   language,
-}: HeroBannerProps & { language?: 'en' | 'hi' | 'es' | 'ja' }) {
+}: HeroBannerProps & { language?: AppLanguage }) {
   const currentIndex = featuredList.findIndex((item) => item.imdbId === movie.imdbId);
   const displayTitle = language === 'hi' && movie.hindiTitle ? movie.hindiTitle : movie.title;
   const displaySynopsis =
