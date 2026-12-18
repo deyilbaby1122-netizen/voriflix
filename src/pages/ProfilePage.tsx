@@ -1,11 +1,8 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import {
-  AlertTriangle,
   CheckCircle2,
   LogOut,
-  MailCheck,
   Play,
-  RefreshCw,
   Save,
   Trash2,
 } from 'lucide-react';
@@ -37,9 +34,6 @@ export function ProfilePage({
     updateUserProfile,
     toggleWatchlist,
     toggleWatchedStatus,
-    resendVerificationEmail,
-    refreshUserSession,
-    resetPassword,
     clearRecentHistory,
     signOutUser,
   } = useAuth();
@@ -112,40 +106,6 @@ export function ProfilePage({
     }
   };
 
-  const handleResendVerification = async () => {
-    setErrorMsg('');
-    setStatusMsg('');
-    try {
-      await resendVerificationEmail();
-      setStatusMsg(`Verification link resent to ${user.email}.`);
-    } catch (err) {
-      setErrorMsg(err instanceof Error ? err.message : 'Unable to send verification email.');
-    }
-  };
-
-  const handleRefreshVerification = async () => {
-    setErrorMsg('');
-    setStatusMsg('');
-    const verified = await refreshUserSession();
-    if (verified) {
-      setStatusMsg('Email verified! Cloud profile and watchlist sync are now active.');
-    } else {
-      setErrorMsg('Email is not verified yet. Please click the link sent to your inbox.');
-    }
-  };
-
-  const handleSendPasswordReset = async () => {
-    if (!user.email) return;
-    setErrorMsg('');
-    setStatusMsg('');
-    try {
-      await resetPassword(user.email);
-      setStatusMsg(`Password reset email sent to ${user.email}.`);
-    } catch (err) {
-      setErrorMsg(err instanceof Error ? err.message : 'Could not send reset email.');
-    }
-  };
-
   const initials = (displayName || user.email || 'V')
     .split(' ')
     .map((part) => part[0])
@@ -193,39 +153,6 @@ export function ProfilePage({
           <span>Sign Out</span>
         </button>
       </div>
-
-      {/* Email Verification Notice if unverified */}
-      {!user.emailVerified && (
-        <div className="mt-6 flex flex-col justify-between gap-4 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 sm:flex-row sm:items-center">
-          <div className="flex items-start gap-3">
-            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-400" />
-            <div className="text-xs leading-relaxed text-amber-100">
-              <p className="font-semibold">Verify your email to enable cloud profile & watchlist sync</p>
-              <p className="mt-0.5 text-amber-200/80">
-                Check your inbox for the verification link sent to {user.email}.
-              </p>
-            </div>
-          </div>
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={handleResendVerification}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-amber-400/35 bg-black/40 px-3 py-1.5 text-xs font-medium text-amber-100 hover:bg-black/60"
-            >
-              <MailCheck className="h-3.5 w-3.5" />
-              Resend Link
-            </button>
-            <button
-              type="button"
-              onClick={handleRefreshVerification}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-amber-400 px-3 py-1.5 text-xs font-semibold text-black hover:bg-amber-300"
-            >
-              <RefreshCw className="h-3.5 w-3.5" />
-              Refresh Status
-            </button>
-          </div>
-        </div>
-      )}
 
       {statusMsg && (
         <div
@@ -319,26 +246,16 @@ export function ProfilePage({
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5">
-              <div className="flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
-                  onClick={handleSendPasswordReset}
-                  className="cursor-pointer text-xs font-medium text-zinc-400 hover:text-white"
-                >
-                  Send Password Reset Email
-                </button>
-                <span aria-hidden="true" className="text-zinc-700">·</span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    clearRecentHistory();
-                    setStatusMsg('Local watch history cleared.');
-                  }}
-                  className="cursor-pointer text-xs font-medium text-zinc-400 hover:text-white"
-                >
-                  Clear Watch History
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  clearRecentHistory();
+                  setStatusMsg('Local watch history cleared.');
+                }}
+                className="cursor-pointer text-xs font-medium text-zinc-400 hover:text-white"
+              >
+                Clear Watch History
+              </button>
 
               <button
                 type="submit"

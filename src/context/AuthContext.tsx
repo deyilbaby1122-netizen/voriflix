@@ -4,24 +4,15 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from 'react';
 import {
-  createUserWithEmailAndPassword,
-  FacebookAuthProvider,
-  GithubAuthProvider,
-  OAuthProvider,
   onAuthStateChanged,
-  reload,
-  sendEmailVerification,
-  sendPasswordResetEmail,
-  signInWithEmailAndPassword,
   signInWithPopup,
   signOut,
-  TwitterAuthProvider,
   updateProfile,
-  type AuthProvider as FirebaseAuthProvider,
   type User,
 } from 'firebase/auth';
 import {
@@ -29,10 +20,13 @@ import {
   deleteDoc,
   doc,
   getDoc,
+  limit,
   onSnapshot,
+  query,
   serverTimestamp,
   setDoc,
   updateDoc,
+  where,
 } from 'firebase/firestore';
 import {
   auth,
@@ -58,13 +52,6 @@ export interface WatchlistEntry {
   progressPercent: number;
 }
 
-export type SocialProviderId =
-  | 'google'
-  | 'facebook'
-  | 'discord'
-  | 'github'
-  | 'twitter';
-
 interface AuthContextValue {
   user: User | null;
   loadingAuth: boolean;
@@ -73,12 +60,6 @@ interface AuthContextValue {
   watchlistIds: string[];
   recentIds: string[];
   signInWithGoogle: () => Promise<void>;
-  signInWithProvider: (providerId: SocialProviderId) => Promise<void>;
-  signInWithEmail: (email: string, password: string) => Promise<void>;
-  signUpWithEmail: (name: string, email: string, password: string) => Promise<void>;
-  resetPassword: (email: string) => Promise<void>;
-  resendVerificationEmail: () => Promise<void>;
-  refreshUserSession: () => Promise<boolean>;
   signOutUser: () => Promise<void>;
   updateUserProfile: (updates: {
     displayName: string;
@@ -101,7 +82,6 @@ function loadLocalWatchlist(): Record<string, WatchlistEntry> {
   try {
     const raw = localStorage.getItem(LOCAL_WATCHLIST_KEY);
     if (raw) return JSON.parse(raw) as Record<string, WatchlistEntry>;
-    // Migrate legacy string[] list if present
     const legacy = localStorage.getItem('veflix_my_list_v1');
     if (legacy) {
       const ids = JSON.parse(legacy) as string[];
@@ -119,13 +99,13 @@ function loadLocalWatchlist(): Record<string, WatchlistEntry> {
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
-  const [, setSessionRevision] = useState(0);
   const [loadingAuth, setLoadingAuth] = useState(true);
   const [profile, setProfile] = useState<UserProfileData | null>(null);
   const [localWatchlist, setLocalWatchlist] = useState<Record<string, WatchlistEntry>>(
     loadLocalWatchlist
   );
   const [remoteWatchlist, setRemoteWatchlist] = useState<Record<string, WatchlistEntry>>({});
+  const ensuredUidRef = useRef<string | null>(null);
 
   const [recentIds, setRecentIds] = useState<string[]>(() => {
     try {
@@ -154,6 +134,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const ensureUserProfile = useCallback(async (firebaseUser: User) => {
     if (!firebaseUser.emailVerified) return;
+    if (ensuredUidRef.current === firebaseUser.uid) return;
 
     const userPath = `users/${firebaseUser.uid}`;
     const userRef = doc(db, 'users', firebaseUser.uid);
@@ -161,8 +142,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       const snap = await getDoc(userRef);
       if (!snap.exists()) {
-        const cleanName = (firebaseUser.displayName || firebaseUser.email?.split('@')[0] || 'VoriFlix Member').slice(0, 80);
-        const cleanEmail = (firebaseUser.email || 'member@voriflix.app').slice(0, 254);
+        const cleanName = (
+          firebaseUser.displayName?.trim() ||
+          firebaseUser.email?.split('@')[0]?.trim() ||
+          'VoriFlix Member'
+        ).slice(0, 80);
+        const rawEmail = firebaseUser.email?.trim() || 'member@voriflix.app';
+        const cleanEmail = (rawEmail.length >= 3 ? rawEmail : 'member@voriflix.app').slice(0, 254);
 
         const initialDoc = {
           uid: firebaseUser.uid,
@@ -185,6 +171,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           autoplayPreview: true,
         });
       }
+      ensuredUidRef.current = firebaseUser.uid;
     } catch (error) {
       handleFirestoreError(error, OperationType.WRITE, userPath);
     }
@@ -195,8 +182,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setUser(firebaseUser);
       setLoadingAuth(false);
       if (firebaseUser && firebaseUser.emailVerified) {
-        void ensureUserProfile(firebaseUser);
+        void ensureUserProfile(firebaseUser).catch((err) => {
+          console.error('Failed to initialize user profile:', err);
+        });
       } else {
+        ensuredUidRef.current = null;
         setProfile(null);
         setRemoteWatchlist({});
       }
@@ -204,18 +194,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => unsubscribe();
   }, [ensureUserProfile]);
 
-  // Listen to verified user's Firestore profile & watchlist
+  // Listen to verified user's Firestore profile & watchlist once auth is ready
   useEffect(() => {
-    if (!user || !user.emailVerified) return;
+    if (loadingAuth || !user || !user.emailVerified) return;
 
-    const profilePath = `users/${user.uid}`;
+    const uid = user.uid;
+    const profilePath = `users/${uid}`;
     const unsubProfile = onSnapshot(
-      doc(db, 'users', user.uid),
+      doc(db, 'users', uid),
       (snapshot) => {
         if (snapshot.exists()) {
           const data = snapshot.data();
           setProfile({
-            uid: String(data.uid || user.uid),
+            uid: String(data.uid || uid),
             displayName: String(data.displayName || user.displayName || 'VoriFlix Member'),
             email: String(data.email || user.email || ''),
             bio: String(data.bio || ''),
@@ -231,9 +222,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
     );
 
-    const watchlistPath = `users/${user.uid}/watchlist`;
+    const watchlistPath = `users/${uid}/watchlist`;
+    const watchlistQuery = query(
+      collection(db, 'users', uid, 'watchlist'),
+      where('uid', '==', uid),
+      limit(100)
+    );
     const unsubWatchlist = onSnapshot(
-      collection(db, 'users', user.uid, 'watchlist'),
+      watchlistQuery,
       (snapshot) => {
         const next: Record<string, WatchlistEntry> = {};
         snapshot.forEach((docSnap) => {
@@ -255,7 +251,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       unsubProfile();
       unsubWatchlist();
     };
-  }, [user]);
+  }, [loadingAuth, user]);
 
   const signInWithGoogle = async () => {
     const cred = await signInWithPopup(auth, googleProvider);
@@ -264,79 +260,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   };
 
-  const signInWithProvider = async (providerId: SocialProviderId) => {
-    let provider: FirebaseAuthProvider;
-    switch (providerId) {
-      case 'google':
-        provider = googleProvider;
-        break;
-      case 'facebook':
-        provider = new FacebookAuthProvider();
-        break;
-      case 'github':
-        provider = new GithubAuthProvider();
-        break;
-      case 'twitter':
-        provider = new TwitterAuthProvider();
-        break;
-      case 'discord': {
-        const discordProvider = new OAuthProvider('oidc.discord');
-        discordProvider.addScope('identify');
-        discordProvider.addScope('email');
-        provider = discordProvider;
-        break;
-      }
-    }
-    const cred = await signInWithPopup(auth, provider);
-    if (cred.user.emailVerified) {
-      await ensureUserProfile(cred.user);
-    }
-  };
-
-  const signInWithEmail = async (email: string, password: string) => {
-    const cred = await signInWithEmailAndPassword(auth, email.trim(), password);
-    if (cred.user.emailVerified) {
-      await ensureUserProfile(cred.user);
-    }
-  };
-
-  const signUpWithEmail = async (name: string, email: string, password: string) => {
-    const trimmedName = name.trim().slice(0, 80);
-    const cred = await createUserWithEmailAndPassword(auth, email.trim(), password);
-    if (trimmedName) {
-      await updateProfile(cred.user, { displayName: trimmedName });
-    }
-    await sendEmailVerification(cred.user);
-  };
-
-  const resetPassword = async (email: string) => {
-    await sendPasswordResetEmail(auth, email.trim());
-  };
-
-  const resendVerificationEmail = async () => {
-    if (auth.currentUser) {
-      await sendEmailVerification(auth.currentUser);
-    }
-  };
-
-  const refreshUserSession = async (): Promise<boolean> => {
-    if (!auth.currentUser) return false;
-    await reload(auth.currentUser);
-    const refreshed = auth.currentUser;
-    if (refreshed.emailVerified) {
-      await refreshed.getIdToken(true);
-      setUser(refreshed);
-      setSessionRevision((n) => n + 1);
-      await ensureUserProfile(refreshed);
-      return true;
-    }
-    setUser(refreshed);
-    setSessionRevision((n) => n + 1);
-    return false;
-  };
-
   const signOutUser = async () => {
     await signOut(auth);
+    ensuredUidRef.current = null;
     setProfile(null);
     setRemoteWatchlist({});
   };
@@ -348,7 +274,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     autoplayPreview: boolean;
   }) => {
     if (!user || !user.emailVerified) {
-      throw new Error('Please verify your email address before updating your cloud profile.');
+      throw new Error('Please sign in with Google before updating your cloud profile.');
     }
 
     const sanitizedName = updates.displayName.trim().slice(0, 80);
@@ -361,6 +287,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const userRef = doc(db, 'users', user.uid);
 
     try {
+      await ensureUserProfile(user);
       await updateProfile(user, { displayName: sanitizedName });
       await updateDoc(userRef, {
         displayName: sanitizedName,
@@ -490,12 +417,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         watchlistIds,
         recentIds,
         signInWithGoogle,
-        signInWithProvider,
-        signInWithEmail,
-        signUpWithEmail,
-        resetPassword,
-        resendVerificationEmail,
-        refreshUserSession,
         signOutUser,
         updateUserProfile,
         toggleWatchlist,
