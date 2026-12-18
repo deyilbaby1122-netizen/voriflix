@@ -328,6 +328,24 @@ function VeflixAppContent() {
     []
   );
 
+  const top10Movies = useMemo(() => {
+    const worldwideTop10Ids = [
+      'tt21357150', // Avengers: Doomsday
+      'tt33764258', // The Odyssey
+      'tt22084616', // Spider-Man: Brand New Day
+      'tt34384661', // Godzilla Minus Zero
+      'tt27988879', // Ramayana: Part 1
+      'tt9419884',  // Doctor Strange in the Multiverse of Madness
+      'tt27369017', // Hope
+      'tt2056785',  // Wildwood
+      'tt41087705', // He-Man and the Masters of the Universe
+      'tt23790696', // The Raja Saab
+    ];
+    return worldwideTop10Ids
+      .map((id) => MOVIES.find((m) => m.imdbId === id))
+      .filter((m): m is Movie => Boolean(m));
+  }, []);
+
   const newReleaseMovies = useMemo(
     () => MOVIES.filter((m) => m.shelves.includes('new')),
     []
@@ -418,7 +436,7 @@ function VeflixAppContent() {
               <MovieRow
                 id="top-10-row"
                 title={t.sections.top10}
-                movies={MOVIES}
+                movies={top10Movies}
                 numbered
                 language={language}
                 onPlay={handlePlayMovie}
